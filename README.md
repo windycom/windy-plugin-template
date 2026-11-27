@@ -29,6 +29,9 @@ which likely executes *after* the user's `zoom` event in this example.
 
 ## CHANGELOG
 
+-   5.2.0
+    -   Added example 09: live tracking of races, with a leaderboard, news and demo data
+    -   `build:all-examples` builds all examples
 -   5.1.0
     -   Added example 08: plugin storage, a per-user key/value store for plugins
 -   5.0.0

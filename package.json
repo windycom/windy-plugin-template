@@ -1,6 +1,6 @@
 {
     "name": "windy-plugin-template",
-    "version": "5.1.0",
+    "version": "5.2.0",
     "description": "Template for developing Windy Plugins",
     "main": "dist/plugin.min.js",
     "type": "module",
