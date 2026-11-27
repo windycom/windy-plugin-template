@@ -3,10 +3,11 @@
 
     import type { Competitor } from '../../model';
 
-    const { competitor, size = 32 }: { competitor: Competitor; size?: number } = $props();
+    export let competitor: Competitor;
+    export let size = 32;
 
     /** A photo that fails to load falls back to the initials, until the photo URL changes. */
-    let failedPhoto = $state<string>();
+    let failedPhoto: string | undefined;
 </script>
 
 {#if competitor.photo && competitor.photo !== failedPhoto}
@@ -19,7 +20,7 @@
         loading="lazy"
         style:--lt-avatar-size="{size}px"
         style:border-color={competitor.color}
-        onerror={() => (failedPhoto = competitor.photo)}
+        on:error={() => (failedPhoto = competitor.photo)}
     />
 {:else}
     <span

@@ -5,31 +5,33 @@
     import Partners from '../shared/Partners.svelte';
     import { portal } from '../shared/portal';
 
-    import type { NewsItem } from '../../model';
+    import type { EventConfig, NewsItem } from '../../model';
 
     /** The news in an overlay sheet with a link to the live stream and the partners. */
-    const { items, onclose }: { items: ReadonlyArray<NewsItem>; onclose: () => void } = $props();
+    export let items: ReadonlyArray<NewsItem>;
+    export let onclose: () => void;
 
     /** The live stream opens in YouTube (the app on phones); there's no embedded video on mobile. */
-    const liveLink = $derived.by(() => {
-        const youtube = config.youtube;
+    const liveLink = youtubeLink(config.youtube);
+
+    function youtubeLink(youtube: EventConfig['youtube']): string | undefined {
         if (youtube === undefined) {
             return undefined;
         }
         return 'videoId' in youtube
             ? `https://www.youtube.com/watch?v=${encodeURIComponent(youtube.videoId)}`
             : `https://www.youtube.com/channel/${encodeURIComponent(youtube.channelId)}/live`;
-    });
+    }
 </script>
 
-<svelte:window onkeydown={e => e.key === 'Escape' && onclose()} />
+<svelte:window on:keydown={e => e.key === 'Escape' && onclose()} />
 
 <div class="sheet lt-theme" use:portal>
-    <button class="sheet__backdrop" aria-label={strings.close} onclick={onclose}></button>
+    <button class="sheet__backdrop" aria-label={strings.close} on:click={onclose}></button>
     <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="lt-news-heading">
         <div class="sheet__header">
             <h3 id="lt-news-heading">{strings.news}</h3>
-            <button class="sheet__close" aria-label={strings.close} onclick={onclose}>✕</button>
+            <button class="sheet__close" aria-label={strings.close} on:click={onclose}>✕</button>
         </div>
         <div class="sheet__content">
             {#if liveLink}

@@ -4,7 +4,7 @@
 
     import type { NewsItem } from '../../model';
 
-    const { items }: { items: ReadonlyArray<NewsItem> } = $props();
+    export let items: ReadonlyArray<NewsItem>;
 </script>
 
 {#if items.length > 0}

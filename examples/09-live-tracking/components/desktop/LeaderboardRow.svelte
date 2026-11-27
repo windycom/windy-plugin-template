@@ -8,40 +8,34 @@
 
     import type { Units } from '../../format';
     import type { LeaderboardEntry } from '../../model';
-    import type { TrackingState } from '../../state.svelte';
+    import type { TrackingState } from '../../state';
 
     /** Number of telemetry values in the collapsed row. */
     const ROW_TELEMETRY = 3;
 
-    /** `touch`: bigger, for the mobile sheet. */
-    const {
-        entry,
-        tracking,
-        units,
-        touch = false,
-    }: {
-        entry: LeaderboardEntry;
-        tracking: TrackingState;
-        units: Units;
-        touch?: boolean;
-    } = $props();
+    export let entry: LeaderboardEntry;
+    export let tracking: TrackingState;
+    export let units: Units;
+    /** Bigger, for the mobile sheet. */
+    export let touch = false;
+
+    const { competitorsById, selectedId, hoveredId } = tracking;
 
     // A row removed under the cursor gets no mouseleave, so it clears its hover itself
-    onDestroy(() => {
-        if (tracking.hoveredId === entry.id) {
-            tracking.hoveredId = undefined;
-        }
-    });
+    onDestroy(() => tracking.unhover(entry.id));
 
-    const competitor = $derived(tracking.competitorsById.get(entry.id));
-    const selected = $derived(tracking.selectedId === entry.id);
-    const telemetry = $derived(entry.telemetry.map(t => formatTelemetry(t, units)));
-    const time = $derived.by(() => {
-        if (entry.status === 'not-started' || entry.status === 'retired') {
-            return strings.status[entry.status];
+    $: competitor = $competitorsById.get(entry.id);
+    $: selected = $selectedId === entry.id;
+    $: telemetry = entry.telemetry.map(t => formatTelemetry(t, units));
+    $: time = statusOrTime(entry);
+
+    /** The race time, or the status when there's no time to show. */
+    function statusOrTime({ status, time }: LeaderboardEntry): string {
+        if (status === 'not-started' || status === 'retired') {
+            return strings.status[status];
         }
-        return entry.time === undefined ? '' : formatRaceTime(entry.time);
-    });
+        return time === undefined ? '' : formatRaceTime(time);
+    }
 </script>
 
 {#if competitor}
@@ -55,18 +49,14 @@
         <button
             class="row__main"
             aria-expanded={selected}
-            onclick={() => tracking.toggle(entry.id, true)}
-            onpointerenter={e => {
+            on:click={() => tracking.toggle(entry.id, true)}
+            on:pointerenter={e => {
                 // Mouse only: on touch screens (tablets get the desktop UI) a tap's hover never ends
                 if (e.pointerType === 'mouse') {
-                    tracking.hoveredId = entry.id;
+                    $hoveredId = entry.id;
                 }
             }}
-            onpointerleave={() => {
-                if (tracking.hoveredId === entry.id) {
-                    tracking.hoveredId = undefined;
-                }
-            }}
+            on:pointerleave={() => tracking.unhover(entry.id)}
         >
             <span class="row__rank">{entry.rank}</span>
             <Avatar {competitor} />
@@ -121,7 +111,7 @@
                         class="row__close"
                         title={strings.deselect}
                         aria-label={strings.deselect}
-                        onclick={() => tracking.select(undefined)}
+                        on:click={() => tracking.select(undefined)}
                     >
                         ✕
                     </button>

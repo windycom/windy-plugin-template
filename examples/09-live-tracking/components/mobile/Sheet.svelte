@@ -12,38 +12,53 @@
     import NewsSheet from './NewsSheet.svelte';
 
     import type { Units } from '../../format';
-    import type { TrackingState } from '../../state.svelte';
+    import type { TrackingState } from '../../state';
 
     /**
      * The mobile sheet: a bar with the logo and buttons, and the whole leaderboard scrolling
      * below it, at a fixed height in the space Windy gives the plugin.
      */
-    const { tracking, units }: { tracking: TrackingState; units: Units } = $props();
+    export let tracking: TrackingState;
+    export let units: Units;
 
-    let newsOpen = $state(false);
-    let searchOpen = $state(false);
+    const {
+        news,
+        entries,
+        tracks,
+        phase,
+        loadError,
+        selectedId,
+        categoryMatches,
+        leaderboardExpanded,
+        searchQuery,
+    } = tracking;
+
+    let newsOpen = false;
+    let searchOpen = false;
     /** Focus only when opened by the button: focusing on a phone opens the keyboard. */
-    let focusSearch = $state(false);
-    let body: HTMLElement | undefined = $state();
+    let focusSearch = false;
+    let body: HTMLElement | undefined;
 
     onMount(() => {
         // The sheet shows everyone, so no tracks fade as they do for the collapsed desktop list
-        tracking.leaderboardExpanded = true;
+        $leaderboardExpanded = true;
         // The session may already have a search, from before the sheet was closed
-        searchOpen = tracking.searchQuery !== '';
+        searchOpen = $searchQuery !== '';
     });
 
-    const hasNews = $derived(
-        (tracking.news.data?.length ?? 0) > 0 ||
-            config.youtube !== undefined ||
-            (config.partners?.length ?? 0) > 0,
-    );
+    $: hasNews =
+        ($news.data?.length ?? 0) > 0 ||
+        config.youtube !== undefined ||
+        (config.partners?.length ?? 0) > 0;
 
-    // Scrolls the selected competitor's row to the top of the list, once the previously selected
-    // row has collapsed. An expanded row is often taller than the list, so `block: 'nearest'`
-    // would show its end when it's below; and only the list scrolls, not Windy's containers.
-    $effect(() => {
-        const id = tracking.selectedId;
+    $: scrollToRow($selectedId);
+
+    /**
+     * Scrolls the selected competitor's row to the top of the list, once the previously selected
+     * row has collapsed. An expanded row is often taller than the list, so `block: 'nearest'`
+     * would show its end when it's below; and only the list scrolls, not Windy's containers.
+     */
+    function scrollToRow(id: string | undefined): void {
         if (id === undefined) {
             return;
         }
@@ -56,7 +71,7 @@
                 body.scrollTop + row.getBoundingClientRect().top - body.getBoundingClientRect().top;
             body.scrollTo({ top, behavior: 'smooth' });
         });
-    });
+    }
 
     function openSearch(): void {
         focusSearch = true;
@@ -64,7 +79,7 @@
     }
 
     function closeSearch(): void {
-        tracking.searchQuery = '';
+        $searchQuery = '';
         searchOpen = false;
         focusSearch = false;
     }
@@ -77,18 +92,18 @@
                 <!-- The class and the search together; "Cancel" clears the search, the class stays -->
                 <CategorySelect {tracking} />
                 <SearchField {tracking} focus={focusSearch} />
-                <button class="sheet__text-button" onclick={closeSearch}>{strings.cancel}</button>
+                <button class="sheet__text-button" on:click={closeSearch}>{strings.cancel}</button>
             {:else}
                 <Logo height={28} maxWidth={160} alt={pluginConfig.title} />
                 <span class="sheet__spacer"></span>
-                {#if tracking.entries.length > 0}
+                {#if $entries.length > 0}
                     <!-- Highlighted while a class is chosen, as the list is filtered -->
                     <button
                         class="sheet__icon-button"
-                        class:sheet__icon-button--active={tracking.categoryMatches !== undefined}
+                        class:sheet__icon-button--active={$categoryMatches !== undefined}
                         aria-label={strings.searchAndFilter}
                         title={strings.searchAndFilter}
-                        onclick={openSearch}
+                        on:click={openSearch}
                     >
                         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
                             <circle
@@ -108,12 +123,12 @@
                         </svg>
                     </button>
                 {/if}
-                {#if tracking.tracks.size > 0}
+                {#if $tracks.size > 0}
                     <button
                         class="sheet__icon-button"
                         aria-label={strings.fitAll}
                         title={strings.fitAll}
-                        onclick={() => tracking.fitAll()}
+                        on:click={() => tracking.fitAll()}
                     >
                         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
                             <path
@@ -132,7 +147,7 @@
                         class="sheet__icon-button"
                         aria-label={strings.news}
                         title={strings.news}
-                        onclick={() => (newsOpen = true)}
+                        on:click={() => (newsOpen = true)}
                     >
                         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
                             <rect
@@ -157,16 +172,16 @@
             {/if}
         </div>
 
-        {#if tracking.phase === 'before' && config.start}
+        {#if $phase === 'before' && config.start}
             <div class="sheet__countdown"><Countdown target={config.start} /></div>
         {/if}
     </div>
 
     <div class="sheet__body" bind:this={body}>
-        {#if tracking.loadError}
+        {#if $loadError}
             <div class="sheet__message">
                 {strings.loadError}
-                <button class="sheet__text-button" onclick={() => tracking.retry()}>
+                <button class="sheet__text-button" on:click={() => tracking.retry()}>
                     {strings.retry}
                 </button>
             </div>
@@ -177,7 +192,7 @@
 </section>
 
 {#if newsOpen}
-    <NewsSheet items={tracking.news.data ?? []} onclose={() => (newsOpen = false)} />
+    <NewsSheet items={$news.data ?? []} onclose={() => (newsOpen = false)} />
 {/if}
 
 <style lang="less">

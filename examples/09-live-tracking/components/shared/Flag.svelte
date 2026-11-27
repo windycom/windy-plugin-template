@@ -1,6 +1,6 @@
 <script lang="ts">
     /** ISO 3166-1 alpha-2 code. */
-    const { country }: { country: string } = $props();
+    export let country: string;
 </script>
 
 <img

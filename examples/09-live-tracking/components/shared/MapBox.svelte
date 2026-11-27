@@ -5,16 +5,15 @@
     /**
      * Shown on the map while the tracks are, above Windy's right-bottom controls.
      */
-    const {
-        title,
-        docked,
-        onopen,
-        onclose,
-    }: { title: string; docked: boolean; onopen: () => void; onclose: () => void } = $props();
+    export let title: string;
+    /** In Windy's place for embedded plugins, otherwise fixed on the page. */
+    export let docked: boolean;
+    export let onopen: () => void;
+    export let onclose: () => void;
 </script>
 
 <div class="box fg-white bg-gray-dark rounded-box" class:box--floating={!docked}>
-    <button class="box__title" title={strings.openPanel} onclick={onopen}>
+    <button class="box__title" title={strings.openPanel} on:click={onopen}>
         <Logo height={20} maxWidth={80} />
         {title}
     </button>
@@ -22,7 +21,7 @@
         class="closing-x"
         aria-label={strings.removeFromMap}
         title={strings.removeFromMap}
-        onclick={onclose}
+        on:click={onclose}
     ></button>
 </div>
 

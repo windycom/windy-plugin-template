@@ -16,14 +16,15 @@
 
     // The store and map layers outlive the panel: they stay when it closes
     const { tracking, mapLayers } = panelOpened();
+    const { selectedId } = tracking;
 
     /** The user's units, updated when they change them in Windy's settings. */
-    let units = $state(getUnits());
+    let units = getUnits();
     const updateUnits = () => (units = getUnits());
 
     /**
      * Called on open and when the URL changes while open (`/live-tracking/:competitor?`). Only the
-     * selection changes; an ID not loaded yet is applied once the competitors load (arch §8).
+     * selection changes; an ID not loaded yet is applied once the competitors load.
      */
     export const onopen = (params?: { competitor?: unknown }) => {
         const id = params?.competitor;
@@ -32,18 +33,16 @@
         }
     };
 
-    // Keeps the URL in sync with the selection, so it can be shared
+    // Keeps the URL in sync with the selection, so it can be shared. Only when the selection
+    // changes, so the competitor in the URL isn't cleared before `onopen` runs.
     let urlId: string | undefined;
-    $effect(() => {
-        const id = tracking.selectedId;
-        if (id !== urlId) {
-            urlId = id;
-            setUrl(config.name, id === undefined ? {} : { competitor: id });
-        }
-    });
+    $: if ($selectedId !== urlId) {
+        urlId = $selectedId;
+        setUrl(config.name, urlId === undefined ? {} : { competitor: urlId });
+    }
 
-    let pane = $state<HTMLElement>();
-    let sheet = $state<HTMLElement>();
+    let pane: HTMLElement | undefined;
+    let sheet: HTMLElement | undefined;
 
     onMount(() => {
         bcast.on('metricChanged', updateUnits);
@@ -70,8 +69,8 @@
             class="plugin__title plugin__title--chevron-back"
             role="button"
             tabindex="0"
-            onclick={openMenu}
-            onkeydown={e => (e.key === 'Enter' || e.key === ' ') && openMenu()}
+            on:click={openMenu}
+            on:keydown={e => (e.key === 'Enter' || e.key === ' ') && openMenu()}
         >
             {title}
         </div>
@@ -81,7 +80,7 @@
 
 <style lang="less">
     // Theme for all plugin components, also the news sheet outside the plugin's element; forks
-    // change the branding here (arch §9)
+    // change the branding here
     :global(.lt-theme) {
         --lt-accent: #7fc8ff;
         --lt-surface: rgba(255, 255, 255, 0.08);

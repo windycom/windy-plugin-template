@@ -1,5 +1,5 @@
 /**
- * Runs a task now and then repeatedly (arch §5). The next run is scheduled only after the
+ * Runs a task now and then repeatedly. The next run is scheduled only after the
  * previous one finishes, so slow networks never cause overlapping requests. Nothing is scheduled while
  * the browser tab is hidden; on return, the task runs at once if it's due.
  */

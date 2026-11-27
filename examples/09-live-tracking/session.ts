@@ -1,22 +1,22 @@
 /**
- * The tracking session (arch §5): the store and the map layers outlive the panel. Opening
+ * The tracking session: the store and the map layers outlive the panel. Opening
  * the panel starts a session or continues the one left on the map; closing it leaves the tracks on
  * the map. A small box on the map, shown for the whole session, opens the panel; its ✕ ends it all.
  * On phones, closing the panel ends the session, without a box.
  */
 import bcast from '@windy/broadcast';
+import { get } from 'svelte/store';
 import { isMobile } from '@windy/rootScope';
-import { mount, unmount } from 'svelte';
 
 import MapBox from './components/shared/MapBox.svelte';
-import { MapLayers } from './map/index.svelte';
+import { MapLayers } from './map';
 import pluginConfig from './pluginConfig';
-import { TrackingState } from './state.svelte';
+import { TrackingState } from './state';
 
 interface Session {
     readonly tracking: TrackingState;
     readonly mapLayers: MapLayers;
-    readonly box?: ReturnType<typeof mount>;
+    readonly box?: MapBox;
 }
 
 let session: Session | undefined;
@@ -32,7 +32,7 @@ export function panelOpened(): Session {
             box: isMobile ? undefined : mountBox(),
         };
     }
-    session.tracking.panelOpen = true;
+    session.tracking.panelOpen.set(true);
     return session;
 }
 
@@ -41,12 +41,12 @@ export function panelClosed(): void {
     if (session === undefined) {
         return;
     }
-    session.tracking.panelOpen = false;
+    session.tracking.panelOpen.set(false);
     if (isMobile) {
         end();
         return;
     }
-    session.tracking.hoveredId = undefined;
+    session.tracking.hoveredId.set(undefined);
     session.mapLayers.pane = undefined;
 }
 
@@ -54,9 +54,9 @@ export function panelClosed(): void {
  * Mounts the box where Windy puts embedded plugins on desktop, above its right-bottom controls, so it
  * moves and hides with them. Without that place, it's fixed on `<body>`.
  */
-function mountBox(): ReturnType<typeof mount> {
+function mountBox(): MapBox {
     const embedded = document.querySelector<HTMLElement>('[data-plugin="above-rhbottom"]');
-    return mount(MapBox, {
+    return new MapBox({
         target: embedded ?? document.body,
         props: {
             title: pluginConfig.title,
@@ -79,12 +79,10 @@ function end(): void {
     const { tracking, mapLayers, box } = session;
     // Forgotten first, so closing the panel below doesn't touch it
     session = undefined;
-    if (box !== undefined) {
-        void unmount(box);
-    }
+    box?.$destroy();
     mapLayers.destroy();
     tracking.stop();
-    if (tracking.panelOpen) {
+    if (get(tracking.panelOpen)) {
         bcast.emit('rqstClose', pluginConfig.name);
     }
 }

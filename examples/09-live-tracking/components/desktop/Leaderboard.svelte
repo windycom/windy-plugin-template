@@ -7,32 +7,37 @@
     import LeaderboardRow from './LeaderboardRow.svelte';
 
     import type { Units } from '../../format';
-    import type { TrackingState } from '../../state.svelte';
+    import type { TrackingState } from '../../state';
 
+    export let tracking: TrackingState;
+    export let units: Units;
     /**
-     * The leaderboard. `mobile`: in the mobile sheet, with everyone shown,
-     * bigger rows and no search field, which is in the sheet's bar.
+     * In the mobile sheet: everyone shown, bigger rows and no search field, which is in the
+     * sheet's bar.
      */
-    const {
-        tracking,
-        units,
-        mobile = false,
-    }: { tracking: TrackingState; units: Units; mobile?: boolean } = $props();
+    export let mobile = false;
 
-    const view = $derived(
-        leaderboardView(tracking.entries, {
-            selectedId: tracking.selectedId,
-            expanded: mobile || tracking.leaderboardExpanded,
-            matches: tracking.searchMatches,
-            category: tracking.categoryMatches,
-        }),
-    );
-    const updated = $derived(tracking.leaderboard.data?.updated);
-    const title = $derived(tracking.phase === 'ended' ? strings.results : strings.leaderboard);
+    const {
+        entries,
+        selectedId,
+        leaderboardExpanded,
+        searchMatches,
+        categoryMatches,
+        category,
+        leaderboard,
+        phase,
+    } = tracking;
+
+    $: view = leaderboardView($entries, {
+        selectedId: $selectedId,
+        expanded: mobile || $leaderboardExpanded,
+        matches: $searchMatches,
+        category: $categoryMatches,
+    });
+    $: updated = $leaderboard.data?.updated;
+    $: title = $phase === 'ended' ? strings.results : strings.leaderboard;
     /** On mobile, the class filter is behind the search button, so the heading names the class. */
-    const shownCategory = $derived(
-        mobile && tracking.categoryMatches !== undefined ? tracking.category : undefined,
-    );
+    $: shownCategory = mobile && $categoryMatches !== undefined ? $category : undefined;
 </script>
 
 <section class="leaderboard">
@@ -48,9 +53,9 @@
         {/if}
     </h3>
 
-    {#if tracking.leaderboard.data === undefined}
+    {#if $leaderboard.data === undefined}
         <p class="leaderboard__empty">…</p>
-    {:else if tracking.entries.length === 0}
+    {:else if $entries.length === 0}
         <p class="leaderboard__empty">{strings.noData}</p>
     {:else}
         <!-- On mobile, both are in the sheet's bar -->
@@ -84,9 +89,9 @@
     {#if view.hasMore && !mobile}
         <button
             class="leaderboard__toggle"
-            onclick={() => (tracking.leaderboardExpanded = !tracking.leaderboardExpanded)}
+            on:click={() => ($leaderboardExpanded = !$leaderboardExpanded)}
         >
-            {tracking.leaderboardExpanded ? strings.showLess : strings.showAll}
+            {$leaderboardExpanded ? strings.showLess : strings.showAll}
         </button>
     {/if}
 </section>

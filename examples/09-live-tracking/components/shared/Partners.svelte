@@ -4,7 +4,7 @@
     import type { Partner } from '../../model';
 
     /** The partners' logos, each linking to the partner if it has a link. */
-    const { partners }: { partners: ReadonlyArray<Partner> } = $props();
+    export let partners: ReadonlyArray<Partner>;
 </script>
 
 {#if partners.length > 0}

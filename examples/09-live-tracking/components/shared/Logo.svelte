@@ -5,13 +5,11 @@
      * The event logo from the config, at most `height` px high and `maxWidth` px wide; nothing
      * without a logo or when it fails to load.
      */
-    const {
-        height,
-        maxWidth,
-        alt = '',
-    }: { height: number; maxWidth: number; alt?: string } = $props();
+    export let height: number;
+    export let maxWidth: number;
+    export let alt = '';
 
-    let failed = $state(false);
+    let failed = false;
 </script>
 
 {#if config.logo && !failed}
@@ -21,7 +19,7 @@
         {alt}
         style:max-height="{height}px"
         style:max-width="{maxWidth}px"
-        onerror={() => (failed = true)}
+        on:error={() => (failed = true)}
     />
 {/if}
 

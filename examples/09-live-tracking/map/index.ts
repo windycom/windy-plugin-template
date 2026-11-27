@@ -1,15 +1,14 @@
 /**
- * All map layers (arch §6): the map features KML, the course, one track and one marker per competitor. The only
- * module using `@windy/map`. Lives as long as the tracking session (see `session.ts`), not the panel.
+ * All map layers: the map features KML, the course, one track and one marker per competitor. The
+ * only module using `@windy/map`. Lives as long as the tracking session (see `session.ts`), not the
+ * panel.
  */
 import { map as windyMap } from '@windy/map';
 import { isMobile, isTablet } from '@windy/rootScope';
-import { untrack } from 'svelte';
-import courseGpx from 'virtual:course';
-import mapFeaturesKml from 'virtual:map-features';
+import { derived, get, writable } from 'svelte/store';
 
 import { config } from '../config';
-import { parseCourseGpx } from '../sources/gpx';
+import { loadCourse, loadMapFeatures } from '../sources';
 import { strings } from '../strings';
 import { markerHeading } from './heading';
 import {
@@ -22,8 +21,9 @@ import {
 } from './marker';
 import { speedVector } from './vector';
 
-import type { Competitor, Track } from '../model';
-import type { TrackingState } from '../state.svelte';
+import type { Competitor, LatLon, Track } from '../model';
+import type { TrackingState } from '../state';
+import type { Readable, Unsubscriber } from 'svelte/store';
 
 const map = windyMap as L.LeafletGlMap;
 
@@ -76,14 +76,18 @@ interface CompetitorLayers {
 
 export class MapLayers {
     private readonly layers = new Map<string, CompetitorLayers>();
-    private readonly features: L.KML | undefined;
-    private readonly course: L.Polyline | undefined;
+    private features: L.KML | undefined;
+    private course: L.Polyline | undefined;
+    /** Whether the map features and the course have loaded (or failed), so the view can be set. */
+    private featuresSettled = false;
     private vector: { line: L.Polyline; end: L.Marker; html: string } | undefined;
     private readonly style: HTMLStyleElement;
-    private readonly disposeEffects: () => void;
+    private readonly unsubscribers: Unsubscriber[];
+    /** Aborts loading the map features and the course. */
+    private readonly controller = new AbortController();
     private viewSet = false;
-    /** Bumped when layers are added, so the style effect styles them too. */
-    private layersVersion = $state(0);
+    /** Bumped when layers are added, so they're styled too. */
+    private readonly layersVersion = writable(0);
     private mouseDown = { x: 0, y: 0 };
 
     /** The plugin's right pane while open, which lies over the map in narrow windows and on tablets. */
@@ -107,24 +111,32 @@ export class MapLayers {
         document.addEventListener('mousedown', this.onMouseDown, true);
         document.addEventListener('click', this.onClick, true);
 
-        // Added before the tracks, so they're drawn below them; the course above the map features
-        this.features = createFeatures();
-        this.features?.addTo(map);
-        this.course = createCourse();
-        this.course?.addTo(map);
-        this.setInitialView();
+        if (config.view !== undefined) {
+            map.setView([config.view.lat, config.view.lon], config.view.zoom);
+            this.viewSet = true;
+        }
+        void this.addMapFeatures();
 
-        this.disposeEffects = $effect.root(() => {
-            $effect(() => this.reconcile());
-            $effect(() => this.applyStyles());
-            $effect(() => this.center());
-            $effect(() => this.fitAll());
-            $effect(() => this.drawVector());
-        });
+        // Each one runs now and whenever one of the stores it reads changes
+        this.unsubscribers = [
+            watch(
+                [state.competitors, state.tracks, state.leaderboard, state.selectedId, state.centerRequest],
+                () => this.reconcile(),
+            ),
+            watch([state.selectedId, state.hoveredId, state.emphasised, this.layersVersion], () =>
+                this.applyStyles(),
+            ),
+            watch([state.centerRequest, state.tracks], () => this.center()),
+            watch([state.fitRequest], () => this.fitAll()),
+            watch([state.selectedId, state.tracks, state.entries, state.competitorsById], () =>
+                this.drawVector(),
+            ),
+        ];
     }
 
     destroy(): void {
-        this.disposeEffects();
+        this.unsubscribers.forEach(unsubscribe => unsubscribe());
+        this.controller.abort();
         for (const { line, marker } of this.layers.values()) {
             line.remove();
             marker.remove();
@@ -154,9 +166,9 @@ export class MapLayers {
             return;
         }
         if (event.type === 'pointerover') {
-            this.state.hoveredId = id;
-        } else if (this.state.hoveredId === id) {
-            this.state.hoveredId = undefined;
+            this.state.hoveredId.set(id);
+        } else {
+            this.state.unhover(id);
         }
     };
 
@@ -181,7 +193,7 @@ export class MapLayers {
         if (moved > CLICK_TOLERANCE) {
             return;
         }
-        if (this.state.panelOpen) {
+        if (get(this.state.panelOpen)) {
             this.state.toggle(id);
         } else {
             this.state.select(id);
@@ -191,10 +203,11 @@ export class MapLayers {
 
     /** Adds, updates and removes competitor layers to match the state. */
     private reconcile(): void {
-        const competitors = this.state.competitors.data ?? [];
-        const { tracks, selectedId } = this.state;
+        const competitors = get(this.state.competitors).data ?? [];
+        const tracks = get(this.state.tracks);
+        const selectedId = get(this.state.selectedId);
         const telemetry = new Map(
-            (this.state.leaderboard.data?.entries ?? []).map(e => [e.id, e.telemetry]),
+            (get(this.state.leaderboard).data?.entries ?? []).map(e => [e.id, e.telemetry]),
         );
 
         const shown = new Set<string>();
@@ -221,15 +234,17 @@ export class MapLayers {
             }
         }
 
-        if (!this.viewSet && this.layers.size > 0 && this.state.centerRequest === undefined) {
-            this.fitTracks();
+        // Once the map features are known, which take precedence
+        if (this.featuresSettled) {
+            this.setInitialView();
         }
     }
 
     /** Styles the tracks for the selection and hover, and brings the emphasised ones to the front. */
     private applyStyles(): void {
-        void this.layersVersion;
-        const { selectedId, hoveredId, emphasised } = this.state;
+        const selectedId = get(this.state.selectedId);
+        const hoveredId = get(this.state.hoveredId);
+        const emphasised = get(this.state.emphasised);
         for (const [id, layers] of this.layers) {
             let style: TrackStyle = 'normal';
             if (id === selectedId) {
@@ -259,10 +274,13 @@ export class MapLayers {
 
     /** Draws, moves or removes the selected competitor's speed vector. */
     private drawVector(): void {
-        const { selectedId, tracks, entries, competitorsById } = this.state;
-        const entry = entries.find(e => e.id === selectedId);
-        const track = selectedId === undefined ? undefined : tracks.get(selectedId);
-        const color = selectedId === undefined ? undefined : competitorsById.get(selectedId)?.color;
+        const selectedId = get(this.state.selectedId);
+        const entry = get(this.state.entries).find(e => e.id === selectedId);
+        const track = selectedId === undefined ? undefined : get(this.state.tracks).get(selectedId);
+        const color =
+            selectedId === undefined
+                ? undefined
+                : get(this.state.competitorsById).get(selectedId)?.color;
         const vector =
             entry && track && color
                 ? speedVector(
@@ -309,8 +327,8 @@ export class MapLayers {
 
     /** Centres on a requested competitor once their position is known. */
     private center(): void {
-        const request = this.state.centerRequest;
-        const track = request && this.state.tracks.get(request.id);
+        const request = get(this.state.centerRequest);
+        const track = request && get(this.state.tracks).get(request.id);
         if (request === undefined || track === undefined) {
             return;
         }
@@ -333,7 +351,7 @@ export class MapLayers {
             });
             this.viewSet = true;
         }
-        this.state.centerRequest = undefined;
+        this.state.centerRequest.set(undefined);
     }
 
     private update(competitor: Competitor, track: Track, html: string): void {
@@ -354,7 +372,7 @@ export class MapLayers {
                 html,
                 style: 'normal',
             });
-            this.layersVersion = untrack(() => this.layersVersion) + 1;
+            this.layersVersion.update(version => version + 1);
             return;
         }
 
@@ -376,11 +394,35 @@ export class MapLayers {
         }
     }
 
-    /** The configured view, otherwise the map features and the course. Tracks are fitted once loaded. */
+    /** Loads the map features and the course, and shows them below the tracks. */
+    private async addMapFeatures(): Promise<void> {
+        const { signal } = this.controller;
+        const notShown = (what: string, error: unknown): undefined => {
+            if (!signal.aborted) {
+                console.warn(`${what}: not shown`, error);
+            }
+            return undefined;
+        };
+        const [features, course] = await Promise.all([
+            loadMapFeatures(signal).then(createFeatures, error => notShown('Map features', error)),
+            loadCourse(signal).then(createCourse, error => notShown('Course', error)),
+        ]);
+        if (signal.aborted) {
+            return;
+        }
+        // Below the tracks, which may be on the map already; the course above the map features
+        this.course = course?.addTo(map).bringToBack();
+        this.features = features?.addTo(map).bringToBack();
+        this.featuresSettled = true;
+        this.setInitialView();
+    }
+
+    /**
+     * Unless the view is set already (by the config or centring on a competitor), fits the map
+     * features and the course, otherwise all tracks once they load.
+     */
     private setInitialView(): void {
-        if (config.view !== undefined) {
-            map.setView([config.view.lat, config.view.lon], config.view.zoom);
-            this.viewSet = true;
+        if (this.viewSet || get(this.state.centerRequest) !== undefined) {
             return;
         }
         const corners = [this.features, this.course].flatMap(layer => {
@@ -393,6 +435,8 @@ export class MapLayers {
         if (bounds.isValid()) {
             fitView(bounds, false, this.fitPadding());
             this.viewSet = true;
+        } else {
+            this.fitTracks();
         }
     }
 
@@ -439,7 +483,7 @@ export class MapLayers {
 
     /** Fits all tracks on request, animated like centring. */
     private fitAll(): void {
-        if (this.state.fitRequest === undefined) {
+        if (get(this.state.fitRequest) === undefined) {
             return;
         }
         const bounds = this.trackBounds();
@@ -447,7 +491,7 @@ export class MapLayers {
             fitView(bounds, true, this.fitPadding());
             this.viewSet = true;
         }
-        this.state.fitRequest = undefined;
+        this.state.fitRequest.set(undefined);
     }
 
     /** The bounds of all tracks on the map, if any. */
@@ -494,30 +538,17 @@ function fitView(bounds: L.LatLngBounds, animate: boolean, padding: Padding): vo
     }
 }
 
-function createFeatures(): L.KML | undefined {
-    if (mapFeaturesKml === null) {
-        return undefined;
-    }
-    const doc = new DOMParser().parseFromString(mapFeaturesKml, 'application/xml');
-    if (doc.getElementsByTagName('parsererror').length > 0) {
-        console.warn('Map features: malformed KML, not shown');
-        return undefined;
-    }
-    return new L.KML(doc);
+/** Calls `callback` now and whenever one of the stores changes. */
+function watch(stores: [Readable<unknown>, ...Array<Readable<unknown>>], callback: () => void) {
+    return derived(stores, () => ({})).subscribe(callback);
 }
 
-/** The course from `course.gpx`, if there's one with points. */
-function createCourse(): L.Polyline | undefined {
-    if (courseGpx === null) {
-        return undefined;
-    }
-    let points;
-    try {
-        points = parseCourseGpx(courseGpx);
-    } catch (error) {
-        console.warn('Course: malformed GPX, not shown', error);
-        return undefined;
-    }
+function createFeatures(kml: Document | undefined): L.KML | undefined {
+    return kml === undefined ? undefined : new L.KML(kml);
+}
+
+/** The course as a dashed line, if it has at least two points. */
+function createCourse(points: LatLon[]): L.Polyline | undefined {
     if (points.length < 2) {
         return undefined;
     }

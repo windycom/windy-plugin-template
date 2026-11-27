@@ -4,13 +4,12 @@
     import type { EventConfig } from '../../model';
 
     /** The YouTube live stream. Forks streaming elsewhere replace this component. */
-    const { youtube }: { youtube: NonNullable<EventConfig['youtube']> } = $props();
+    export let youtube: NonNullable<EventConfig['youtube']>;
 
-    const src = $derived(
+    $: src =
         'videoId' in youtube
             ? `https://www.youtube.com/embed/${encodeURIComponent(youtube.videoId)}?autoplay=1&mute=1`
-            : `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(youtube.channelId)}&autoplay=1&mute=1`,
-    );
+            : `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(youtube.channelId)}&autoplay=1&mute=1`;
 </script>
 
 <div class="video">

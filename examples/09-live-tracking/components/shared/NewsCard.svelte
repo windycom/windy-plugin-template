@@ -4,7 +4,7 @@
 
     import type { NewsItem } from '../../model';
 
-    const { item }: { item: NewsItem } = $props();
+    export let item: NewsItem;
 </script>
 
 <article class="news-card">

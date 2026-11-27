@@ -3,12 +3,16 @@
 
     import { strings } from '../../strings';
 
-    import type { TrackingState } from '../../state.svelte';
+    import type { TrackingState } from '../../state';
 
-    /** The search in the leaderboard; `focus` focuses it when it appears. */
-    const { tracking, focus = false }: { tracking: TrackingState; focus?: boolean } = $props();
+    /** The search in the leaderboard. */
+    export let tracking: TrackingState;
+    /** Focuses the field when it appears. */
+    export let focus = false;
 
-    let input: HTMLInputElement | undefined = $state();
+    const { searchQuery } = tracking;
+
+    let input: HTMLInputElement | undefined;
 
     onMount(() => {
         if (focus) {
@@ -17,7 +21,7 @@
     });
 
     function clear(): void {
-        tracking.searchQuery = '';
+        $searchQuery = '';
         input?.focus();
     }
 </script>
@@ -32,21 +36,21 @@
         placeholder={strings.searchPlaceholder}
         aria-label={strings.search}
         bind:this={input}
-        bind:value={tracking.searchQuery}
-        onkeydown={e => {
-            if (e.key === 'Escape' && tracking.searchQuery !== '') {
+        bind:value={$searchQuery}
+        on:keydown={e => {
+            if (e.key === 'Escape' && $searchQuery !== '') {
                 e.preventDefault();
                 e.stopPropagation();
-                tracking.searchQuery = '';
+                $searchQuery = '';
             }
         }}
     />
-    {#if tracking.searchQuery !== ''}
+    {#if $searchQuery !== ''}
         <button
             class="search__clear"
             aria-label={strings.clearSearch}
             title={strings.clearSearch}
-            onclick={clear}
+            on:click={clear}
         >
             ✕
         </button>

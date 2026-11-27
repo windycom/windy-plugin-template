@@ -1,27 +1,29 @@
 <script lang="ts">
     import { strings } from '../../strings';
 
-    import type { TrackingState } from '../../state.svelte';
+    import type { TrackingState } from '../../state';
 
     /** Filters the leaderboard by category; shown only when there are two or more. */
-    const { tracking }: { tracking: TrackingState } = $props();
+    export let tracking: TrackingState;
+
+    const { categories, categoryMatches, category } = tracking;
 
     /** The empty value stands for all categories. */
-    const value = $derived(tracking.categoryMatches === undefined ? '' : (tracking.category ?? ''));
+    $: value = $categoryMatches === undefined ? '' : ($category ?? '');
 </script>
 
-{#if tracking.categories.length > 1}
+{#if $categories.length > 1}
     <div class="category">
         <select
             class="category__select"
             aria-label={strings.category}
             title={strings.category}
             {value}
-            onchange={e => (tracking.category = e.currentTarget.value || undefined)}
+            on:change={e => ($category = e.currentTarget.value || undefined)}
         >
             <option value="">{strings.allCategories}</option>
-            {#each tracking.categories as category (category)}
-                <option value={category}>{category}</option>
+            {#each $categories as option (option)}
+                <option value={option}>{option}</option>
             {/each}
         </select>
         <svg

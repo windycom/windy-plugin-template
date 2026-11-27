@@ -9,37 +9,40 @@
     import Video from './Video.svelte';
 
     import type { Units } from '../../format';
-    import type { TrackingState } from '../../state.svelte';
+    import type { TrackingState } from '../../state';
 
     /** The desktop right pane: logo, video, leaderboard, news and partners. */
-    const { tracking, units }: { tracking: TrackingState; units: Units } = $props();
+    export let tracking: TrackingState;
+    export let units: Units;
+
+    const { phase, tracks, loadError, news } = tracking;
 </script>
 
 <!-- The title is right above, in Windy's title bar -->
 <div class="panel-logo">
     <Logo height={64} maxWidth={280} />
 </div>
-{#if tracking.phase === 'before' && config.start}
+{#if $phase === 'before' && config.start}
     <Countdown target={config.start} />
 {/if}
 {#if config.youtube}
     <Video youtube={config.youtube} />
 {/if}
-{#if tracking.tracks.size > 0}
-    <button class="fit-all" onclick={() => tracking.fitAll()}>
+{#if $tracks.size > 0}
+    <button class="fit-all" on:click={() => tracking.fitAll()}>
         <span aria-hidden="true">⤢</span>
         {strings.fitAll}
     </button>
 {/if}
-{#if tracking.loadError}
+{#if $loadError}
     <div class="panel-error">
         <p>{strings.loadError}</p>
-        <button class="panel-error__retry" onclick={() => tracking.retry()}>{strings.retry}</button>
+        <button class="panel-error__retry" on:click={() => tracking.retry()}>{strings.retry}</button>
     </div>
 {:else}
     <Leaderboard {tracking} {units} />
 {/if}
-<News items={tracking.news.data ?? []} />
+<News items={$news.data ?? []} />
 <Partners partners={config.partners ?? []} />
 
 <style lang="less">

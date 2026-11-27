@@ -1,18 +1,20 @@
 <script lang="ts">
+    import { onMount } from 'svelte';
+
     import { formatRaceTime } from '../../format';
     import { strings } from '../../strings';
 
     /** Counts down to the event start. */
-    const { target }: { target: Date } = $props();
+    export let target: Date;
 
-    let now = $state(Date.now());
+    let now = Date.now();
 
-    $effect(() => {
+    onMount(() => {
         const timer = setInterval(() => (now = Date.now()), 1000);
         return () => clearInterval(timer);
     });
 
-    const remaining = $derived((target.getTime() - now) / 1000);
+    $: remaining = (target.getTime() - now) / 1000;
 </script>
 
 {#if remaining > 0}
