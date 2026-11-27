@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 48">
+    <circle cx="22" cy="24" r="14" fill="#ffb300"/>
+    <path d="M4 34 Q13 28 22 34 T40 34 L40 44 L4 44 Z" fill="#0277bd"/>
+    <text x="48" y="31" fill="#0277bd" font-family="Arial, Helvetica, sans-serif" font-size="18">isola tide</text>
+</svg>

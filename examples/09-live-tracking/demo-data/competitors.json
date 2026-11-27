@@ -1,0 +1,215 @@
+[
+    {
+        "id": "cro12",
+        "name": "Ivana Marić",
+        "shortName": "I. Marić",
+        "boat": "Jadranka",
+        "category": "IRC 1",
+        "code": "CRO 12",
+        "country": "HR",
+        "color": "#E4002B",
+        "photo": "https://127.0.0.1:9999/demo-data/photos/cro12.svg",
+        "link": "https://example.com/teams/cro12",
+        "extra": [
+            {
+                "label": "Model",
+                "value": "First 40.7"
+            }
+        ]
+    },
+    {
+        "id": "ita207",
+        "name": "Marco Ferri",
+        "shortName": "M. Ferri",
+        "boat": "Bora Bianca",
+        "category": "IRC 1",
+        "code": "ITA 207",
+        "country": "IT",
+        "color": "#0066CC",
+        "photo": "https://127.0.0.1:9999/demo-data/photos/ita207.svg",
+        "link": "https://example.com/teams/ita207",
+        "extra": [
+            {
+                "label": "Model",
+                "value": "Swan 42"
+            }
+        ]
+    },
+    {
+        "id": "slo5",
+        "name": "Tadej Novak",
+        "shortName": "T. Novak",
+        "boat": "Burja",
+        "category": "IRC 2",
+        "code": "SLO 5",
+        "country": "SI",
+        "color": "#00A651",
+        "photo": "https://127.0.0.1:9999/demo-data/photos/slo5.svg",
+        "link": "https://example.com/teams/slo5",
+        "extra": [
+            {
+                "label": "Model",
+                "value": "Elan E5"
+            }
+        ]
+    },
+    {
+        "id": "aut33",
+        "name": "Lena Huber",
+        "shortName": "L. Huber",
+        "boat": "Alpenglühen",
+        "category": "IRC 2",
+        "code": "AUT 33",
+        "country": "AT",
+        "color": "#F7A600",
+        "photo": "https://127.0.0.1:9999/demo-data/photos/aut33.svg",
+        "link": "https://example.com/teams/aut33",
+        "extra": [
+            {
+                "label": "Model",
+                "value": "J/112E"
+            }
+        ]
+    },
+    {
+        "id": "ger4180",
+        "name": "Jonas Becker",
+        "shortName": "J. Becker",
+        "boat": "Möwe",
+        "category": "IRC 1",
+        "code": "GER 4180",
+        "country": "DE",
+        "color": "#7B2D8E",
+        "photo": "https://127.0.0.1:9999/demo-data/photos/ger4180.svg",
+        "link": "https://example.com/teams/ger4180",
+        "extra": [
+            {
+                "label": "Model",
+                "value": "X-41"
+            }
+        ]
+    },
+    {
+        "id": "fra79",
+        "name": "Camille Roux",
+        "shortName": "C. Roux",
+        "boat": "Mistral",
+        "category": "Double-handed",
+        "code": "FRA 79",
+        "country": "FR",
+        "link": "https://example.com/teams/fra79",
+        "extra": [
+            {
+                "label": "Model",
+                "value": "Sun Fast 3600"
+            }
+        ]
+    },
+    {
+        "id": "gbr901",
+        "name": "Oliver Grant",
+        "shortName": "O. Grant",
+        "boat": "Sea Shanty",
+        "category": "Double-handed",
+        "code": "GBR 901",
+        "country": "GB",
+        "color": "#00B3B3",
+        "photo": "https://127.0.0.1:9999/demo-data/photos/gbr901.svg",
+        "link": "https://example.com/teams/gbr901",
+        "extra": [
+            {
+                "label": "Model",
+                "value": "JPK 1080"
+            }
+        ]
+    },
+    {
+        "id": "ned88",
+        "name": "Sanne de Vries",
+        "shortName": "S. de Vries",
+        "boat": "Vliegende Hollander",
+        "category": "IRC 2",
+        "code": "NED 88",
+        "country": "NL",
+        "color": "#FF6F00",
+        "photo": "https://127.0.0.1:9999/demo-data/photos/ned88.svg",
+        "link": "https://example.com/teams/ned88",
+        "extra": [
+            {
+                "label": "Model",
+                "value": "Dehler 38"
+            }
+        ]
+    },
+    {
+        "id": "esp610",
+        "name": "Lucía Ortega",
+        "shortName": "L. Ortega",
+        "boat": "Levante",
+        "category": "IRC 1",
+        "code": "ESP 610",
+        "country": "ES",
+        "color": "#C2185B",
+        "photo": "https://127.0.0.1:9999/demo-data/photos/esp610.svg",
+        "link": "https://example.com/teams/esp610",
+        "extra": [
+            {
+                "label": "Model",
+                "value": "Grand Soleil 44"
+            }
+        ]
+    },
+    {
+        "id": "pol1",
+        "name": "Piotr Wiśniewski",
+        "shortName": "P. Wiśniewski",
+        "boat": "Zefir",
+        "category": "Double-handed",
+        "code": "POL 1",
+        "country": "PL",
+        "color": "#3F51B5",
+        "link": "https://example.com/teams/pol1",
+        "extra": [
+            {
+                "label": "Model",
+                "value": "Beneteau Figaro 3"
+            }
+        ]
+    },
+    {
+        "id": "cze7",
+        "name": "Tereza Dvořáková",
+        "shortName": "T. Dvořáková",
+        "boat": "Vltava",
+        "category": "IRC 2",
+        "code": "CZE 7",
+        "country": "CZ",
+        "color": "#8BC34A",
+        "photo": "https://127.0.0.1:9999/demo-data/photos/cze7.svg",
+        "link": "https://example.com/teams/cze7",
+        "extra": [
+            {
+                "label": "Model",
+                "value": "Hanse 418"
+            }
+        ]
+    },
+    {
+        "id": "sui21",
+        "name": "Luca Meier",
+        "shortName": "L. Meier",
+        "boat": "Föhn",
+        "category": "IRC 2",
+        "code": "SUI 21",
+        "country": "CH",
+        "color": "#795548",
+        "photo": "https://127.0.0.1:9999/demo-data/photos/sui21.svg",
+        "link": "https://example.com/teams/sui21",
+        "extra": [
+            {
+                "label": "Model",
+                "value": "Dufour 41"
+            }
+        ]
+    }
+]

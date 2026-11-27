@@ -1,0 +1,250 @@
+{
+    "updated": "2026-06-21T08:25:00Z",
+    "entries": [
+        {
+            "id": "cro12",
+            "rank": 1,
+            "status": "finished",
+            "time": 65400,
+            "telemetry": [
+                {
+                    "type": "distance",
+                    "value": 250343,
+                    "label": "Sailed"
+                }
+            ]
+        },
+        {
+            "id": "ita207",
+            "rank": 2,
+            "status": "racing",
+            "time": 66000,
+            "telemetry": [
+                {
+                    "type": "distance",
+                    "value": 8543,
+                    "label": "To finish"
+                },
+                {
+                    "type": "speed",
+                    "value": 3.1
+                },
+                {
+                    "type": "heading",
+                    "value": 66
+                },
+                {
+                    "label": "Next mark",
+                    "value": "Finish"
+                }
+            ]
+        },
+        {
+            "id": "aut33",
+            "rank": 3,
+            "status": "racing",
+            "time": 66000,
+            "telemetry": [
+                {
+                    "type": "distance",
+                    "value": 14943,
+                    "label": "To finish"
+                },
+                {
+                    "type": "speed",
+                    "value": 4.1
+                },
+                {
+                    "type": "heading",
+                    "value": 74
+                },
+                {
+                    "label": "Next mark",
+                    "value": "Finish"
+                }
+            ]
+        },
+        {
+            "id": "slo5",
+            "rank": 4,
+            "status": "racing",
+            "time": 66000,
+            "telemetry": [
+                {
+                    "type": "distance",
+                    "value": 15143,
+                    "label": "To finish"
+                },
+                {
+                    "type": "speed",
+                    "value": 3.0
+                },
+                {
+                    "type": "heading",
+                    "value": 68
+                },
+                {
+                    "label": "Next mark",
+                    "value": "Finish"
+                }
+            ]
+        },
+        {
+            "id": "fra79",
+            "rank": 5,
+            "status": "racing",
+            "time": 66000,
+            "telemetry": [
+                {
+                    "type": "distance",
+                    "value": 20743,
+                    "label": "To finish"
+                },
+                {
+                    "type": "speed",
+                    "value": 3.6
+                },
+                {
+                    "type": "heading",
+                    "value": 24
+                },
+                {
+                    "label": "Next mark",
+                    "value": "Šolta West"
+                }
+            ]
+        },
+        {
+            "id": "ger4180",
+            "rank": 6,
+            "status": "racing",
+            "time": 66000,
+            "telemetry": [
+                {
+                    "type": "distance",
+                    "value": 21143,
+                    "label": "To finish"
+                },
+                {
+                    "type": "speed",
+                    "value": 3.3
+                },
+                {
+                    "type": "heading",
+                    "value": 37
+                },
+                {
+                    "label": "Next mark",
+                    "value": "Šolta West"
+                }
+            ]
+        },
+        {
+            "id": "gbr901",
+            "rank": 7,
+            "status": "racing",
+            "time": 66000,
+            "telemetry": [
+                {
+                    "type": "distance",
+                    "value": 37143,
+                    "label": "To finish"
+                },
+                {
+                    "type": "speed",
+                    "value": 2.9
+                },
+                {
+                    "label": "Next mark",
+                    "value": "Šolta West"
+                }
+            ]
+        },
+        {
+            "id": "esp610",
+            "rank": 8,
+            "status": "racing",
+            "time": 66000,
+            "telemetry": [
+                {
+                    "type": "distance",
+                    "value": 43943,
+                    "label": "To finish"
+                },
+                {
+                    "type": "speed",
+                    "value": 3.3
+                },
+                {
+                    "type": "heading",
+                    "value": 344
+                },
+                {
+                    "label": "Next mark",
+                    "value": "Šolta West"
+                }
+            ]
+        },
+        {
+            "id": "ned88",
+            "rank": 9,
+            "status": "racing",
+            "time": 66000,
+            "telemetry": [
+                {
+                    "type": "distance",
+                    "value": 45743,
+                    "label": "To finish"
+                },
+                {
+                    "type": "speed",
+                    "value": 3.7
+                },
+                {
+                    "type": "heading",
+                    "value": 345
+                },
+                {
+                    "label": "Next mark",
+                    "value": "Šolta West"
+                }
+            ]
+        },
+        {
+            "id": "pol1",
+            "rank": 10,
+            "status": "racing",
+            "time": 66000,
+            "telemetry": [
+                {
+                    "type": "distance",
+                    "value": 53543,
+                    "label": "To finish"
+                },
+                {
+                    "type": "speed",
+                    "value": 3.1
+                },
+                {
+                    "type": "heading",
+                    "value": 336
+                },
+                {
+                    "label": "Next mark",
+                    "value": "Šolta West"
+                }
+            ]
+        },
+        {
+            "id": "cze7",
+            "rank": 11,
+            "status": "retired",
+            "time": 34800
+        },
+        {
+            "id": "sui21",
+            "rank": 12,
+            "status": "not-started"
+        }
+    ]
+}

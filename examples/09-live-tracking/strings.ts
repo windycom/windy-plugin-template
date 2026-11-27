@@ -1,0 +1,51 @@
+/** All user-facing texts. Forks translate them here. */
+export const strings = {
+    rankingAt: (time: string) => `Ranking at ${time}`,
+    startsIn: 'Starts in',
+    leaderboard: 'Leaderboard',
+    fitAll: 'Zoom to all tracks',
+    results: 'Results',
+    showAll: 'Show all',
+    showLess: 'Show less',
+    cancel: 'Cancel',
+    retired: 'Retired',
+    /** The category filter; "Class" suits sailing, forks may prefer e.g. "Division". */
+    category: 'Class',
+    allCategories: 'All classes',
+    search: 'Search',
+    searchAndFilter: 'Search and filter',
+    searchPlaceholder: 'Name, boat or sail number',
+    clearSearch: 'Clear the search',
+    noMatches: 'No matches',
+    /** The label at the end of the speed vector. */
+    inMinutes: (minutes: number) => `${minutes} min`,
+    news: 'News',
+    partners: 'Partners',
+    watchLive: 'Watch live on YouTube',
+    close: 'Close',
+    openPanel: 'Open the panel',
+    removeFromMap: 'Remove from the map',
+    liveVideo: 'Live video',
+    readMore: 'Read more',
+    moreInfo: 'More info',
+    deselect: 'Deselect',
+    /** Label of the competitor's `code` in the detail; e.g. 'Bib' or 'Callsign' for other races. */
+    code: 'Sail number',
+    loadError: "Couldn't load the race data.",
+    retry: 'Retry',
+    noData: 'No data yet',
+    status: {
+        'not-started': 'Not started',
+        racing: 'Racing',
+        finished: 'Finished',
+        retired: 'Retired',
+    },
+    /** Default labels of typed telemetry values; a value's own `label` overrides them. */
+    telemetry: {
+        speed: 'Speed',
+        distance: 'Distance',
+        altitude: 'Altitude',
+        heading: 'Heading',
+        duration: 'Duration',
+    },
+};

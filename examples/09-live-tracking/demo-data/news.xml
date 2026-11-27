@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+    <channel>
+        <title>Adriatic Islands Race</title>
+        <link>https://example.com/</link>
+        <description>Official news from the Adriatic Islands Race</description>
+        <language>en</language>
+        <item>
+            <title>Bora Bianca closing in on the finish</title>
+            <link>https://example.com/news/bora-bianca-closing-in</link>
+            <guid>https://example.com/news/bora-bianca-closing-in</guid>
+            <pubDate>Sun, 21 Jun 2026 08:15:00 GMT</pubDate>
+            <description><![CDATA[<p>Marco Ferri and the crew of <strong>Bora Bianca</strong> passed Šolta West at dawn and have less than five miles to go. A light north-easterly is filling in off Split.</p>]]></description>
+            <media:content url="https://127.0.0.1:9999/demo-data/photos/ita207.svg" medium="image" type="image/svg+xml" />
+        </item>
+        <item>
+            <title>Jadranka takes line honours</title>
+            <link>https://example.com/news/jadranka-line-honours</link>
+            <guid>https://example.com/news/jadranka-line-honours</guid>
+            <pubDate>Sun, 21 Jun 2026 08:10:00 GMT</pubDate>
+            <description><![CDATA[<p>Ivana Marić's <em>Jadranka</em> crossed the finish line off Split at 08:10 UTC after 18 hours and 10 minutes of racing, the first boat home in the Adriatic Islands Race.</p><p>"The night round Vis was the key," said Marić on the dock. "We found pressure south of Biševo when everybody else parked up."</p>]]></description>
+            <enclosure url="https://127.0.0.1:9999/demo-data/photos/cro12.svg" length="420" type="image/svg+xml" />
+        </item>
+        <item>
+            <link>https://example.com/news/wind-update-0700</link>
+            <guid>https://example.com/news/wind-update-0700</guid>
+            <pubDate>Sun, 21 Jun 2026 07:00:00 GMT</pubDate>
+            <description>Wind update: 8 to 12 knots from the north-east in the Split channel, dropping off towards Šolta.</description>
+        </item>
+        <item>
+            <title>A long night round Vis</title>
+            <link>https://example.com/news/long-night-round-vis</link>
+            <guid>https://example.com/news/long-night-round-vis</guid>
+            <pubDate>Sun, 21 Jun 2026 05:30:00 GMT</pubDate>
+            <description><![CDATA[<p>The fleet spent the night negotiating the open water between Vis and Biševo, where the forecast sea breeze never arrived and the land breeze off Vis came and went in patches. The leaders, Jadranka and Bora Bianca, stayed well offshore and kept moving at four to five knots, while the chasing pack split into two groups.</p><p>Alpenglühen and Burja gambled on the inshore route along the south coast of Vis, hoping for a land breeze off the cliffs, and for two hours it looked like it might pay as they gained almost two miles on the boats further out. By three in the morning, though, the breeze had shut down completely under the island and both boats sat becalmed for nearly an hour while Mistral and Möwe slipped past offshore.</p><p>At the back of the fleet, Zefir and Levante are still rounding Biševo and face a long beat back north towards Šolta. The forecast promises a north-easterly building through the morning, which should bring the rest of the fleet home by early afternoon.</p>]]></description>
+        </item>
+        <item>
+            <title>Vltava retires with rudder damage</title>
+            <link>https://example.com/news/vltava-retires</link>
+            <guid>https://example.com/news/vltava-retires</guid>
+            <pubDate>Sat, 20 Jun 2026 23:50:00 GMT</pubDate>
+            <description>Tereza Dvořáková's Vltava has retired after damaging her rudder near Vis. The crew is safe and motoring to Komiža.</description>
+        </item>
+        <item>
+            <title>Föhn will not start</title>
+            <link>https://example.com/news/fohn-dns</link>
+            <guid>https://example.com/news/fohn-dns</guid>
+            <pubDate>Sat, 20 Jun 2026 13:30:00 GMT</pubDate>
+            <description>Luca Meier's Föhn will not take the start after a rigging problem found during the morning check.</description>
+        </item>
+        <item>
+            <title>Fleet sets off from Split</title>
+            <link>https://example.com/news/fleet-sets-off</link>
+            <guid>https://example.com/news/fleet-sets-off</guid>
+            <pubDate>Sat, 20 Jun 2026 14:05:00 GMT</pubDate>
+            <description><![CDATA[Eleven boats started the <a href="https://example.com/race">Adriatic Islands Race</a> off Split in a steady 14-knot mistral &amp; sunshine. The 135-mile course takes them round Brač, Hvar, Vis and Šolta.]]></description>
+        </item>
+    </channel>
+</rss>

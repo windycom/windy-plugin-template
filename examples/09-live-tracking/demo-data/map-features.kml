@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+    <Document>
+        <name>Adriatic Islands Race</name>
+        <Style id="startFinish">
+            <LineStyle><color>ff00d7ff</color><width>4</width></LineStyle>
+        </Style>
+        <Style id="mark">
+            <IconStyle><color>ff00a5ff</color><scale>1</scale></IconStyle>
+        </Style>
+        <Style id="zone">
+            <LineStyle><color>ff0000ff</color><width>2</width></LineStyle>
+            <PolyStyle><color>400000ff</color></PolyStyle>
+        </Style>
+        <Placemark>
+            <name>Start</name>
+            <styleUrl>#startFinish</styleUrl>
+            <LineString><coordinates>16.45220,43.48922,0 16.44780,43.48278,0</coordinates></LineString>
+        </Placemark>
+        <Placemark>
+            <name>Finish</name>
+            <styleUrl>#startFinish</styleUrl>
+            <LineString><coordinates>16.39775,43.48720,0 16.40225,43.48080,0</coordinates></LineString>
+        </Placemark>
+        <Placemark>
+            <name>Brač East</name>
+            <description>Leave to port</description>
+            <styleUrl>#mark</styleUrl>
+            <Point><coordinates>16.96000,43.29200,0</coordinates></Point>
+        </Placemark>
+        <Placemark>
+            <name>Biševo</name>
+            <description>Leave to port</description>
+            <styleUrl>#mark</styleUrl>
+            <Point><coordinates>15.93500,43.00200,0</coordinates></Point>
+        </Placemark>
+        <Placemark>
+            <name>Šolta West</name>
+            <description>Leave to port</description>
+            <styleUrl>#mark</styleUrl>
+            <Point><coordinates>16.17000,43.41500,0</coordinates></Point>
+        </Placemark>
+        <Placemark>
+            <name>Split port</name>
+            <description>No-go zone</description>
+            <styleUrl>#zone</styleUrl>
+            <Polygon><outerBoundaryIs><LinearRing><coordinates>16.42500,43.50500,0 16.44500,43.50500,0 16.44500,43.49700,0 16.42500,43.49700,0 16.42500,43.50500,0</coordinates></LinearRing></outerBoundaryIs></Polygon>
+        </Placemark>
+    </Document>
+</kml>

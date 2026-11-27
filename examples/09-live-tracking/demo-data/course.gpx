@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="windy-plugin-live-tracking" xmlns="http://www.topografix.com/GPX/1/1">
+    <rte>
+        <name>Adriatic Islands Race</name>
+        <rtept lat="43.48600" lon="16.45000"/>
+        <rtept lat="43.43200" lon="16.60000"/>
+        <rtept lat="43.37800" lon="16.80000"/>
+        <rtept lat="43.29200" lon="16.96000"/>
+        <rtept lat="43.23000" lon="16.85000"/>
+        <rtept lat="43.22600" lon="16.65000"/>
+        <rtept lat="43.23600" lon="16.48000"/>
+        <rtept lat="43.20500" lon="16.30000"/>
+        <rtept lat="43.11200" lon="16.20000"/>
+        <rtept lat="43.11000" lon="16.05000"/>
+        <rtept lat="43.00200" lon="15.93500"/>
+        <rtept lat="42.93000" lon="16.05000"/>
+        <rtept lat="42.99000" lon="16.28000"/>
+        <rtept lat="43.06000" lon="16.33000"/>
+        <rtept lat="43.15000" lon="16.25000"/>
+        <rtept lat="43.30000" lon="16.22000"/>
+        <rtept lat="43.36000" lon="16.13000"/>
+        <rtept lat="43.41500" lon="16.17000"/>
+        <rtept lat="43.44700" lon="16.30000"/>
+        <rtept lat="43.48400" lon="16.40000"/>
+    </rte>
+</gpx>

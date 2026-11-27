@@ -16,7 +16,8 @@
         "example06": "CONFIG=example06 rollup -w -c",
         "example07": "CONFIG=example07 rollup -w -c",
         "example08": "CONFIG=example08 rollup -w -c",
-        "build:all-examples": "for number in 01 02 03 04 05 06; do CONFIG=example$number SERVE=false rollup -c; done",
+        "example09": "CONFIG=example09 rollup -w -c",
+        "build:all-examples": "for number in 01 02 03 04 05 06 07 08 09; do CONFIG=example$number SERVE=false rollup -c; done",
         "test": "echo \"Error: no test specified\" && exit 1"
     },
     "repository": {
