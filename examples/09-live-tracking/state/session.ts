@@ -8,9 +8,9 @@ import bcast from '@windy/broadcast';
 import { get } from 'svelte/store';
 import { isMobile } from '@windy/rootScope';
 
-import MapBox from './components/shared/MapBox.svelte';
-import { MapLayers } from './map';
-import pluginConfig from './pluginConfig';
+import MapBox from '../components/shared/MapBox.svelte';
+import { MapLayers } from '../map';
+import pluginConfig from '../pluginConfig';
 import { TrackingState } from './state';
 
 interface Session {

@@ -121,7 +121,7 @@
     import SearchField from '../shared/SearchField.svelte';
     import NewsSheet from './NewsSheet.svelte';
 
-    import type { TrackingState } from '../../state';
+    import type { TrackingState } from '../../state/state';
 
     /**
      * The mobile sheet: a bar with the logo and buttons, and the whole leaderboard scrolling

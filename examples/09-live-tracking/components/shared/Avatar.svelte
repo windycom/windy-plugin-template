@@ -23,7 +23,7 @@
 {/if}
 
 <script lang="ts">
-    import { initials } from '../../format';
+    import { initials } from '../../utils/format';
 
     import type { Competitor } from '../../model';
 

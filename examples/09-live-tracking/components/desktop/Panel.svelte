@@ -36,7 +36,7 @@
     import News from './News.svelte';
     import Video from './Video.svelte';
 
-    import type { TrackingState } from '../../state';
+    import type { TrackingState } from '../../state/state';
 
     /** The desktop right pane: logo, video, leaderboard, news and partners. */
     export let tracking: TrackingState;

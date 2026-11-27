@@ -1,5 +1,5 @@
 /** What the leaderboard shows, as pure functions for the panel and the map. */
-import type { LeaderboardEntry } from './model';
+import type { LeaderboardEntry } from '../model';
 
 export const TOP_COUNT = 10;
 

@@ -29,7 +29,7 @@
     import Panel from './components/desktop/Panel.svelte';
     import Sheet from './components/mobile/Sheet.svelte';
     import config from './pluginConfig';
-    import { panelClosed, panelOpened } from './session';
+    import { panelClosed, panelOpened } from './state/session';
 
     const { title } = config;
 

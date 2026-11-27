@@ -8,7 +8,7 @@
 <script lang="ts">
     import { onMount } from 'svelte';
 
-    import { formatRaceTime } from '../../format';
+    import { formatRaceTime } from '../../utils/format';
     import { strings } from '../../strings';
 
     /** Counts down to the event start. */

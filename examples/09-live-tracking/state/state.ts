@@ -5,15 +5,15 @@
  */
 import { derived, get, writable } from 'svelte/store';
 
-import { config } from './config';
-import { emphasisedIds } from './leaderboard';
-import { getPhase } from './phase';
+import { config } from '../config';
+import { loadCompetitors, loadLive, loadNews } from '../sources';
+import { emphasisedIds } from '../utils/leaderboard';
+import { getPhase } from '../utils/phase';
+import { categoriesOf, categoryIds, searchMatches } from '../utils/search';
 import { Refresher } from './refresher';
-import { categoriesOf, categoryIds, searchMatches } from './search';
-import { loadCompetitors, loadLive, loadNews } from './sources';
 
-import type { Competitor, Leaderboard, LeaderboardEntry, NewsItem, Track } from './model';
-import type { Phase } from './phase';
+import type { Competitor, Leaderboard, LeaderboardEntry, NewsItem, Track } from '../model';
+import type { Phase } from '../utils/phase';
 
 /** A source's last good data, the error of its last load (if it failed) and when it last loaded. */
 export interface SourceState<T> {

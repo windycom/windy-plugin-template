@@ -84,13 +84,13 @@
 <script lang="ts">
     import { onDestroy } from 'svelte';
 
-    import { formatRaceTime, formatTelemetry } from '../../format';
+    import { formatRaceTime, formatTelemetry } from '../../utils/format';
     import { strings } from '../../strings';
     import Avatar from '../shared/Avatar.svelte';
     import Flag from '../shared/Flag.svelte';
 
     import type { LeaderboardEntry } from '../../model';
-    import type { TrackingState } from '../../state';
+    import type { TrackingState } from '../../state/state';
 
     /** Number of telemetry values in the collapsed row. */
     const ROW_TELEMETRY = 3;

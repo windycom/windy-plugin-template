@@ -138,10 +138,21 @@ Invalid items, such as a competitor without a name, an unknown status or an inva
 
 ## How it works
 
-- [`state.ts`](state.ts): all the plugin's state, as Svelte stores.
-    - It loads the data through [`sources/`](sources/index.ts) and refreshes it with [`refresher.ts`](refresher.ts).
+The files you're most likely to edit are at the top level: `pluginConfig.ts`, `config.ts`, `strings.ts`, `palette.ts`, `model.ts` and `plugin.svelte`. The rest is in folders:
+
+| Folder                       | What's in it                                                      |
+| ---------------------------- | ----------------------------------------------------------------- |
+| [`sources/`](sources/)       | Loading and parsing the data                                      |
+| [`state/`](state/)           | The plugin's state, its refreshing and the session                |
+| [`map/`](map/)               | The map layers: tracks, markers, the course and the map features  |
+| [`components/`](components/) | The desktop panel, the mobile sheet and their shared parts        |
+| [`utils/`](utils/)           | Helpers: formatting, the leaderboard view, search and event phase |
+| [`demo-data/`](demo-data/)   | The demo data, hosted on windy.com                                |
+
+- [`state/state.ts`](state/state.ts): all the plugin's state, as Svelte stores.
+    - It loads the data through [`sources/`](sources/index.ts) and refreshes it with [`state/refresher.ts`](state/refresher.ts).
     - The next refresh starts only after the previous one finishes, and nothing refreshes while the browser tab is hidden or after the event's end.
 - [`map/index.ts`](map/index.ts): all map layers, kept in sync with the stores. It draws one Leaflet GL polyline and one marker per competitor, plus the course and the map features.
-- [`session.ts`](session.ts): the state and the map layers outlive the panel. On desktop, the tracks stay on the map after the panel closes, with a box to reopen it.
+- [`state/session.ts`](state/session.ts): the state and the map layers outlive the panel. On desktop, the tracks stay on the map after the panel closes, with a box to reopen it.
 - [`plugin.svelte`](plugin.svelte): shows the desktop [`Panel`](components/desktop/Panel.svelte) or, on phones, the mobile [`Sheet`](components/mobile/Sheet.svelte).
 - Values are converted to the user's units with `@windy/metrics`, and times follow their 12 or 24-hour setting.

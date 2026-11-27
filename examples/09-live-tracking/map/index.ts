@@ -1,6 +1,6 @@
 /**
  * All map layers: the map features KML, the course, one track and one marker per competitor. The
- * only module using `@windy/map`. Lives as long as the tracking session (see `session.ts`), not the
+ * only module using `@windy/map`. Lives as long as the tracking session (see `state/session.ts`), not the
  * panel.
  */
 import { map as windyMap } from '@windy/map';
@@ -22,7 +22,7 @@ import {
 import { speedVector } from './vector';
 
 import type { Competitor, LatLon, Track } from '../model';
-import type { TrackingState } from '../state';
+import type { TrackingState } from '../state/state';
 import type { Readable, Unsubscriber } from 'svelte/store';
 
 const map = windyMap as L.LeafletGlMap;

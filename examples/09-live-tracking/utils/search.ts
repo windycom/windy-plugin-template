@@ -1,5 +1,5 @@
 /** Searching competitors by name, boat or code, and filtering them by category, as pure functions. */
-import type { Competitor } from './model';
+import type { Competitor } from '../model';
 
 /** Letters that Unicode doesn't decompose into a base letter and a diacritic. */
 const FOLDED: Readonly<Record<string, string>> = {

@@ -34,7 +34,7 @@
 <script lang="ts">
     import { strings } from '../../strings';
 
-    import type { TrackingState } from '../../state';
+    import type { TrackingState } from '../../state/state';
 
     /** Filters the leaderboard by category; shown only when there are two or more. */
     export let tracking: TrackingState;

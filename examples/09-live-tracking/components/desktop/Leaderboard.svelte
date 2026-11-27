@@ -55,14 +55,14 @@
 </section>
 
 <script lang="ts">
-    import { formatDateTime } from '../../format';
-    import { leaderboardView } from '../../leaderboard';
+    import { formatDateTime } from '../../utils/format';
+    import { leaderboardView } from '../../utils/leaderboard';
     import { strings } from '../../strings';
     import CategorySelect from '../shared/CategorySelect.svelte';
     import SearchField from '../shared/SearchField.svelte';
     import LeaderboardRow from './LeaderboardRow.svelte';
 
-    import type { TrackingState } from '../../state';
+    import type { TrackingState } from '../../state/state';
 
     export let tracking: TrackingState;
     /**

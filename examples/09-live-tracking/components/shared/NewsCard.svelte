@@ -17,7 +17,7 @@
 </article>
 
 <script lang="ts">
-    import { formatDateTime } from '../../format';
+    import { formatDateTime } from '../../utils/format';
     import { strings } from '../../strings';
 
     import type { NewsItem } from '../../model';

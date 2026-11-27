@@ -4,9 +4,9 @@ import { tsToFormattedTime } from '@windy/format';
 import metrics from '@windy/metrics';
 import { readable } from 'svelte/store';
 
-import { strings } from './strings';
+import { strings } from '../strings';
 
-import type { Telemetry } from './model';
+import type { Telemetry } from '../model';
 
 export interface FormattedTelemetry {
     readonly label: string;

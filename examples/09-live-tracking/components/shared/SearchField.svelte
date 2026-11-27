@@ -34,7 +34,7 @@
 
     import { strings } from '../../strings';
 
-    import type { TrackingState } from '../../state';
+    import type { TrackingState } from '../../state/state';
 
     /** The search in the leaderboard. */
     export let tracking: TrackingState;
