@@ -1,3 +1,16 @@
+<div class="box fg-white bg-gray-dark rounded-box" class:box--floating={!docked}>
+    <button class="box__title" title={strings.openPanel} on:click={onopen}>
+        <Logo height={20} maxWidth={80} />
+        {title}
+    </button>
+    <button
+        class="closing-x"
+        aria-label={strings.removeFromMap}
+        title={strings.removeFromMap}
+        on:click={onclose}
+    ></button>
+</div>
+
 <script lang="ts">
     import { strings } from '../../strings';
     import Logo from './Logo.svelte';
@@ -11,19 +24,6 @@
     export let onopen: () => void;
     export let onclose: () => void;
 </script>
-
-<div class="box fg-white bg-gray-dark rounded-box" class:box--floating={!docked}>
-    <button class="box__title" title={strings.openPanel} on:click={onopen}>
-        <Logo height={20} maxWidth={80} />
-        {title}
-    </button>
-    <button
-        class="closing-x"
-        aria-label={strings.removeFromMap}
-        title={strings.removeFromMap}
-        on:click={onclose}
-    ></button>
-</div>
 
 <style lang="less">
     .box {

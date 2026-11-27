@@ -1,6 +1,6 @@
 /**
- * The competitor marker: the shape forks replace. Markers are HTML elements outside the
- * plugin's component tree, so their styles are global, in `markerCss`.
+ * The competitor marker: replace the boat shape for other kinds of races. Markers are HTML elements
+ * outside the plugin's component tree, so their styles are global, in `markerCss`.
  */
 import type { Competitor } from '../model';
 

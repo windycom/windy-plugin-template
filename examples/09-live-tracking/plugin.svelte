@@ -1,3 +1,25 @@
+<!-- Desktop and tablet: the right pane; phone: the bottom sheet. Windy uses
+     `mobileUI` only on phones, so the check is `isMobile`, not `isMobileOrTablet` -->
+{#if isMobile}
+    <!-- Windy's 'small' layout uses no Windy classes; the plugin styles itself -->
+    <div class="mobile lt-theme" bind:this={sheet}>
+        <Sheet {tracking} />
+    </div>
+{:else}
+    <section class="plugin__content lt-theme" bind:this={pane}>
+        <div
+            class="plugin__title plugin__title--chevron-back"
+            role="button"
+            tabindex="0"
+            on:click={openMenu}
+            on:keydown={e => (e.key === 'Enter' || e.key === ' ') && openMenu()}
+        >
+            {title}
+        </div>
+        <Panel {tracking} />
+    </section>
+{/if}
+
 <script lang="ts">
     import bcast from '@windy/broadcast';
     import { setUrl } from '@windy/location';
@@ -8,7 +30,6 @@
     import Sheet from './components/mobile/Sheet.svelte';
     import config from './pluginConfig';
     import { panelClosed, panelOpened } from './session';
-    import { getUnits } from './units';
 
     const { title } = config;
 
@@ -18,12 +39,8 @@
     const { tracking, mapLayers } = panelOpened();
     const { selectedId } = tracking;
 
-    /** The user's units, updated when they change them in Windy's settings. */
-    let units = getUnits();
-    const updateUnits = () => (units = getUnits());
-
     /**
-     * Called on open and when the URL changes while open (`/live-tracking/:competitor?`). Only the
+     * Called on open and when the URL changes while open (`/live-tracking-example/:competitor?`). Only the
      * selection changes; an ID not loaded yet is applied once the competitors load.
      */
     export const onopen = (params?: { competitor?: unknown }) => {
@@ -45,42 +62,18 @@
     let sheet: HTMLElement | undefined;
 
     onMount(() => {
-        bcast.on('metricChanged', updateUnits);
         mapLayers.pane = pane;
         mapLayers.sheet = sheet;
     });
 
     onDestroy(() => {
-        bcast.off('metricChanged', updateUnits);
         panelClosed();
     });
 </script>
 
-<!-- Desktop and tablet: the right pane; phone: the bottom sheet. Windy uses
-     `mobileUI` only on phones, so the check is `isMobile`, not `isMobileOrTablet` -->
-{#if isMobile}
-    <!-- Windy's 'small' layout uses no Windy classes; the plugin styles itself -->
-    <div class="mobile lt-theme" bind:this={sheet}>
-        <Sheet {tracking} {units} />
-    </div>
-{:else}
-    <section class="plugin__content lt-theme" bind:this={pane}>
-        <div
-            class="plugin__title plugin__title--chevron-back"
-            role="button"
-            tabindex="0"
-            on:click={openMenu}
-            on:keydown={e => (e.key === 'Enter' || e.key === ' ') && openMenu()}
-        >
-            {title}
-        </div>
-        <Panel {tracking} {units} />
-    </section>
-{/if}
-
 <style lang="less">
-    // Theme for all plugin components, also the news sheet outside the plugin's element; forks
-    // change the branding here
+    // Theme for all plugin components, also the news sheet outside the plugin's element; change
+    // the branding here
     :global(.lt-theme) {
         --lt-accent: #7fc8ff;
         --lt-surface: rgba(255, 255, 255, 0.08);

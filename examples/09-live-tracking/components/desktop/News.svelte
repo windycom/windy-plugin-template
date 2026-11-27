@@ -1,12 +1,3 @@
-<script lang="ts">
-    import { strings } from '../../strings';
-    import NewsCard from '../shared/NewsCard.svelte';
-
-    import type { NewsItem } from '../../model';
-
-    export let items: ReadonlyArray<NewsItem>;
-</script>
-
 {#if items.length > 0}
     <section class="news">
         <h3 class="news__heading">{strings.news}</h3>
@@ -15,6 +6,15 @@
         {/each}
     </section>
 {/if}
+
+<script lang="ts">
+    import { strings } from '../../strings';
+    import NewsCard from '../shared/NewsCard.svelte';
+
+    import type { NewsItem } from '../../model';
+
+    export let items: ReadonlyArray<NewsItem>;
+</script>
 
 <style lang="less">
     .news__heading {

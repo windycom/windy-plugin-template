@@ -1,44 +1,30 @@
-/**
- * Formatting of telemetry, times and dates. Pure: the user's units come from Windy's
- * settings (see `units.ts`) and are passed in, so this module is unit-tested.
- */
+/** Formatting of telemetry, times and dates. */
+import bcast from '@windy/broadcast';
+import { tsToFormattedTime } from '@windy/format';
+import metrics from '@windy/metrics';
+import { readable } from 'svelte/store';
+
 import { strings } from './strings';
 
 import type { Telemetry } from './model';
-
-export type SpeedUnit = 'kt' | 'km/h' | 'mph' | 'm/s';
-export type DistanceUnit = 'km' | 'mi' | 'NM';
-export type AltitudeUnit = 'm' | 'ft';
-
-export interface Units {
-    readonly speed: SpeedUnit;
-    readonly distance: DistanceUnit;
-    readonly altitude: AltitudeUnit;
-}
-
-export const DEFAULT_UNITS: Units = { speed: 'kt', distance: 'NM', altitude: 'm' };
-
-/** Factors from the base units (m/s, m) to each unit. */
-const SPEED: Record<SpeedUnit, number> = {
-    kt: 3600 / 1852,
-    'km/h': 3.6,
-    mph: 3600 / 1609.344,
-    'm/s': 1,
-};
-const DISTANCE: Record<DistanceUnit, number> = { km: 1 / 1000, mi: 1 / 1609.344, NM: 1 / 1852 };
-const ALTITUDE: Record<AltitudeUnit, number> = { m: 1, ft: 1 / 0.3048 };
 
 export interface FormattedTelemetry {
     readonly label: string;
     readonly value: string;
 }
 
-/** A telemetry value with its label, typed values converted to the user's units. */
-export function formatTelemetry(
-    telemetry: Telemetry,
-    units: Units,
-    locale?: string,
-): FormattedTelemetry {
+/**
+ * Formats a telemetry value with its label, typed values in the user's units. A store, so values are
+ * formatted again when the user changes their units in Windy's settings:
+ * `entry.telemetry.map($formatTelemetry)`.
+ */
+export const formatTelemetry = readable(format, set => {
+    const update = () => set(telemetry => format(telemetry));
+    bcast.on('metricChanged', update);
+    return () => bcast.off('metricChanged', update);
+});
+
+function format(telemetry: Telemetry): FormattedTelemetry {
     if (telemetry.type === undefined) {
         return { label: telemetry.label, value: telemetry.value };
     }
@@ -46,37 +32,19 @@ export function formatTelemetry(
     const { value } = telemetry;
     switch (telemetry.type) {
         case 'speed':
-            return {
-                label,
-                value: `${number(value * SPEED[units.speed], 1, locale)} ${units.speed}`,
-            };
-        case 'distance': {
-            const converted = value * DISTANCE[units.distance];
-            const digits = converted < 10 ? 1 : 0;
-            return { label, value: `${number(converted, digits, locale)} ${units.distance}` };
-        }
+            // From m/s, with one decimal
+            return { label, value: metrics.speed.convertValue(value, ' ', undefined, 1) };
+        case 'distance':
+            // From m
+            return { label, value: metrics.distance.convertValue(value, ' ') };
         case 'altitude':
-            return {
-                label,
-                value: `${number(value * ALTITUDE[units.altitude], 0, locale)} ${units.altitude}`,
-            };
+            // From m; Windy's `altitude` metric rounds to hundreds, `elevation` to metres
+            return { label, value: metrics.elevation.convertValue(value, ' ') };
         case 'heading':
             return { label, value: `${Math.round(((value % 360) + 360) % 360)}°` };
         case 'duration':
             return { label, value: formatDuration(value) };
     }
-}
-
-const numberFormats = new Map<string, Intl.NumberFormat>();
-
-function number(value: number, maxDigits: number, locale?: string): string {
-    const key = `${locale ?? ''}|${maxDigits}`;
-    let format = numberFormats.get(key);
-    if (format === undefined) {
-        format = new Intl.NumberFormat(locale, { maximumFractionDigits: maxDigits });
-        numberFormats.set(key, format);
-    }
-    return format.format(value);
 }
 
 /** Race time: `18:10:05`, or `2d 03:10:05` from a day up. */
@@ -104,14 +72,16 @@ export function formatDuration(seconds: number): string {
     return minutes > 0 ? `${minutes} min` : `${total} s`;
 }
 
-/** The time of day, with the date when it's not today: `14:05`, or `21 Jun, 14:05`. */
-export function formatDateTime(date: Date, now = new Date(), locale?: string): string {
-    const time = date.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
-    if (date.toDateString() === now.toDateString()) {
+/**
+ * The time of day in the user's 12 or 24-hour format, with the date when it's not today: `14:05`,
+ * or `21 Jun, 14:05`.
+ */
+export function formatDateTime(date: Date): string {
+    const time = tsToFormattedTime(date.getTime());
+    if (date.toDateString() === new Date().toDateString()) {
         return time;
     }
-    const day = date.toLocaleDateString(locale, { day: 'numeric', month: 'short' });
-    return `${day}, ${time}`;
+    return `${date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}, ${time}`;
 }
 
 /**

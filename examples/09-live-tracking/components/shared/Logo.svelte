@@ -1,3 +1,14 @@
+{#if config.logo && !failed}
+    <img
+        class="logo"
+        src={config.logo}
+        {alt}
+        style:max-height="{height}px"
+        style:max-width="{maxWidth}px"
+        on:error={() => (failed = true)}
+    />
+{/if}
+
 <script lang="ts">
     import { config } from '../../config';
 
@@ -11,17 +22,6 @@
 
     let failed = false;
 </script>
-
-{#if config.logo && !failed}
-    <img
-        class="logo"
-        src={config.logo}
-        {alt}
-        style:max-height="{height}px"
-        style:max-width="{maxWidth}px"
-        on:error={() => (failed = true)}
-    />
-{/if}
 
 <style lang="less">
     .logo {

@@ -1,17 +1,3 @@
-<script lang="ts">
-    import { strings } from '../../strings';
-
-    import type { TrackingState } from '../../state';
-
-    /** Filters the leaderboard by category; shown only when there are two or more. */
-    export let tracking: TrackingState;
-
-    const { categories, categoryMatches, category } = tracking;
-
-    /** The empty value stands for all categories. */
-    $: value = $categoryMatches === undefined ? '' : ($category ?? '');
-</script>
-
 {#if $categories.length > 1}
     <div class="category">
         <select
@@ -44,6 +30,20 @@
         </svg>
     </div>
 {/if}
+
+<script lang="ts">
+    import { strings } from '../../strings';
+
+    import type { TrackingState } from '../../state';
+
+    /** Filters the leaderboard by category; shown only when there are two or more. */
+    export let tracking: TrackingState;
+
+    const { categories, categoryMatches, category } = tracking;
+
+    /** The empty value stands for all categories. */
+    $: value = $categoryMatches === undefined ? '' : ($category ?? '');
+</script>
 
 <style lang="less">
     .category {

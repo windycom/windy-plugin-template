@@ -1,15 +1,3 @@
-<script lang="ts">
-    import { initials } from '../../format';
-
-    import type { Competitor } from '../../model';
-
-    export let competitor: Competitor;
-    export let size = 32;
-
-    /** A photo that fails to load falls back to the initials, until the photo URL changes. */
-    let failedPhoto: string | undefined;
-</script>
-
 {#if competitor.photo && competitor.photo !== failedPhoto}
     <img
         class="avatar"
@@ -33,6 +21,18 @@
         {initials(competitor.name)}
     </span>
 {/if}
+
+<script lang="ts">
+    import { initials } from '../../format';
+
+    import type { Competitor } from '../../model';
+
+    export let competitor: Competitor;
+    export let size = 32;
+
+    /** A photo that fails to load falls back to the initials, until the photo URL changes. */
+    let failedPhoto: string | undefined;
+</script>
 
 <style lang="less">
     .avatar {

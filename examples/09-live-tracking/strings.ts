@@ -1,4 +1,4 @@
-/** All user-facing texts. Forks translate them here. */
+/** All user-facing texts, e.g. to translate them. */
 export const strings = {
     rankingAt: (time: string) => `Ranking at ${time}`,
     startsIn: 'Starts in',
@@ -9,7 +9,7 @@ export const strings = {
     showLess: 'Show less',
     cancel: 'Cancel',
     retired: 'Retired',
-    /** The category filter; "Class" suits sailing, forks may prefer e.g. "Division". */
+    /** The category filter; "Class" suits sailing, other races may prefer e.g. "Division". */
     category: 'Class',
     allCategories: 'All classes',
     search: 'Search',

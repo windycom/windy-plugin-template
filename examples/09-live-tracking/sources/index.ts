@@ -1,6 +1,6 @@
 /**
- * Loaders: the only functions the store calls to get data. A fork with other data formats or URLs
- * changes these, e.g. when the leaderboard and the tracks come from a single URL.
+ * Loaders: the only functions the store calls to get data. For other data formats or URLs, change
+ * these, e.g. when the leaderboard and the tracks come from a single URL.
  */
 import { config } from '../config';
 import { parseCompetitorsJson } from './competitors';

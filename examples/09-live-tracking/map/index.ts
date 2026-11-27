@@ -105,7 +105,7 @@ export class MapLayers {
         document.head.appendChild(this.style);
         // Leaflet GL doesn't fire mouse events on our markers, so they use delegated DOM events.
         // Clicks are caught in the capture phase and stopped, so they never reach the map and don't
-        // open Windy's forecast picker. Tracks aren't interactive (see Roadmap: Later).
+        // open Windy's forecast picker. Tracks aren't interactive.
         document.addEventListener('pointerover', this.onHover);
         document.addEventListener('pointerout', this.onHover);
         document.addEventListener('mousedown', this.onMouseDown, true);
@@ -120,7 +120,13 @@ export class MapLayers {
         // Each one runs now and whenever one of the stores it reads changes
         this.unsubscribers = [
             watch(
-                [state.competitors, state.tracks, state.leaderboard, state.selectedId, state.centerRequest],
+                [
+                    state.competitors,
+                    state.tracks,
+                    state.leaderboard,
+                    state.selectedId,
+                    state.centerRequest,
+                ],
                 () => this.reconcile(),
             ),
             watch([state.selectedId, state.hoveredId, state.emphasised, this.layersVersion], () =>

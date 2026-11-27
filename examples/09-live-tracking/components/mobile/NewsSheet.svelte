@@ -1,3 +1,26 @@
+<svelte:window on:keydown={e => e.key === 'Escape' && onclose()} />
+
+<div class="sheet lt-theme" use:portal>
+    <button class="sheet__backdrop" aria-label={strings.close} on:click={onclose}></button>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="lt-news-heading">
+        <div class="sheet__header">
+            <h3 id="lt-news-heading">{strings.news}</h3>
+            <button class="sheet__close" aria-label={strings.close} on:click={onclose}>✕</button>
+        </div>
+        <div class="sheet__content">
+            {#if liveLink}
+                <a class="sheet__live" href={liveLink} target="_blank" rel="noopener noreferrer">
+                    ▶ {strings.watchLive}
+                </a>
+            {/if}
+            {#each items as item (item.id)}
+                <NewsCard {item} />
+            {/each}
+            <Partners partners={config.partners ?? []} />
+        </div>
+    </div>
+</div>
+
 <script lang="ts">
     import { config } from '../../config';
     import { strings } from '../../strings';
@@ -23,29 +46,6 @@
             : `https://www.youtube.com/channel/${encodeURIComponent(youtube.channelId)}/live`;
     }
 </script>
-
-<svelte:window on:keydown={e => e.key === 'Escape' && onclose()} />
-
-<div class="sheet lt-theme" use:portal>
-    <button class="sheet__backdrop" aria-label={strings.close} on:click={onclose}></button>
-    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="lt-news-heading">
-        <div class="sheet__header">
-            <h3 id="lt-news-heading">{strings.news}</h3>
-            <button class="sheet__close" aria-label={strings.close} on:click={onclose}>✕</button>
-        </div>
-        <div class="sheet__content">
-            {#if liveLink}
-                <a class="sheet__live" href={liveLink} target="_blank" rel="noopener noreferrer">
-                    ▶ {strings.watchLive}
-                </a>
-            {/if}
-            {#each items as item (item.id)}
-                <NewsCard {item} />
-            {/each}
-            <Partners partners={config.partners ?? []} />
-        </div>
-    </div>
-</div>
 
 <style lang="less">
     .sheet {

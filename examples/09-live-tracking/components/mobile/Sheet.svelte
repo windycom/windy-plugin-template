@@ -1,90 +1,3 @@
-<script lang="ts">
-    import { onMount, tick } from 'svelte';
-
-    import { config } from '../../config';
-    import pluginConfig from '../../pluginConfig';
-    import { strings } from '../../strings';
-    import Leaderboard from '../desktop/Leaderboard.svelte';
-    import Countdown from '../shared/Countdown.svelte';
-    import Logo from '../shared/Logo.svelte';
-    import CategorySelect from '../shared/CategorySelect.svelte';
-    import SearchField from '../shared/SearchField.svelte';
-    import NewsSheet from './NewsSheet.svelte';
-
-    import type { Units } from '../../format';
-    import type { TrackingState } from '../../state';
-
-    /**
-     * The mobile sheet: a bar with the logo and buttons, and the whole leaderboard scrolling
-     * below it, at a fixed height in the space Windy gives the plugin.
-     */
-    export let tracking: TrackingState;
-    export let units: Units;
-
-    const {
-        news,
-        entries,
-        tracks,
-        phase,
-        loadError,
-        selectedId,
-        categoryMatches,
-        leaderboardExpanded,
-        searchQuery,
-    } = tracking;
-
-    let newsOpen = false;
-    let searchOpen = false;
-    /** Focus only when opened by the button: focusing on a phone opens the keyboard. */
-    let focusSearch = false;
-    let body: HTMLElement | undefined;
-
-    onMount(() => {
-        // The sheet shows everyone, so no tracks fade as they do for the collapsed desktop list
-        $leaderboardExpanded = true;
-        // The session may already have a search, from before the sheet was closed
-        searchOpen = $searchQuery !== '';
-    });
-
-    $: hasNews =
-        ($news.data?.length ?? 0) > 0 ||
-        config.youtube !== undefined ||
-        (config.partners?.length ?? 0) > 0;
-
-    $: scrollToRow($selectedId);
-
-    /**
-     * Scrolls the selected competitor's row to the top of the list, once the previously selected
-     * row has collapsed. An expanded row is often taller than the list, so `block: 'nearest'`
-     * would show its end when it's below; and only the list scrolls, not Windy's containers.
-     */
-    function scrollToRow(id: string | undefined): void {
-        if (id === undefined) {
-            return;
-        }
-        void tick().then(() => {
-            const row = body?.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`);
-            if (body === undefined || row === null || row === undefined) {
-                return;
-            }
-            const top =
-                body.scrollTop + row.getBoundingClientRect().top - body.getBoundingClientRect().top;
-            body.scrollTo({ top, behavior: 'smooth' });
-        });
-    }
-
-    function openSearch(): void {
-        focusSearch = true;
-        searchOpen = true;
-    }
-
-    function closeSearch(): void {
-        $searchQuery = '';
-        searchOpen = false;
-        focusSearch = false;
-    }
-</script>
-
 <section class="sheet" aria-label={strings.leaderboard}>
     <div class="sheet__header">
         <div class="sheet__bar">
@@ -186,7 +99,7 @@
                 </button>
             </div>
         {:else}
-            <Leaderboard {tracking} {units} mobile />
+            <Leaderboard {tracking} mobile />
         {/if}
     </div>
 </section>
@@ -194,6 +107,91 @@
 {#if newsOpen}
     <NewsSheet items={$news.data ?? []} onclose={() => (newsOpen = false)} />
 {/if}
+
+<script lang="ts">
+    import { onMount, tick } from 'svelte';
+
+    import { config } from '../../config';
+    import pluginConfig from '../../pluginConfig';
+    import { strings } from '../../strings';
+    import Leaderboard from '../desktop/Leaderboard.svelte';
+    import Countdown from '../shared/Countdown.svelte';
+    import Logo from '../shared/Logo.svelte';
+    import CategorySelect from '../shared/CategorySelect.svelte';
+    import SearchField from '../shared/SearchField.svelte';
+    import NewsSheet from './NewsSheet.svelte';
+
+    import type { TrackingState } from '../../state';
+
+    /**
+     * The mobile sheet: a bar with the logo and buttons, and the whole leaderboard scrolling
+     * below it, at a fixed height in the space Windy gives the plugin.
+     */
+    export let tracking: TrackingState;
+
+    const {
+        news,
+        entries,
+        tracks,
+        phase,
+        loadError,
+        selectedId,
+        categoryMatches,
+        leaderboardExpanded,
+        searchQuery,
+    } = tracking;
+
+    let newsOpen = false;
+    let searchOpen = false;
+    /** Focus only when opened by the button: focusing on a phone opens the keyboard. */
+    let focusSearch = false;
+    let body: HTMLElement | undefined;
+
+    onMount(() => {
+        // The sheet shows everyone, so no tracks fade as they do for the collapsed desktop list
+        $leaderboardExpanded = true;
+        // The session may already have a search, from before the sheet was closed
+        searchOpen = $searchQuery !== '';
+    });
+
+    $: hasNews =
+        ($news.data?.length ?? 0) > 0 ||
+        config.youtube !== undefined ||
+        (config.partners?.length ?? 0) > 0;
+
+    $: scrollToRow($selectedId);
+
+    /**
+     * Scrolls the selected competitor's row to the top of the list, once the previously selected
+     * row has collapsed. An expanded row is often taller than the list, so `block: 'nearest'`
+     * would show its end when it's below; and only the list scrolls, not Windy's containers.
+     */
+    function scrollToRow(id: string | undefined): void {
+        if (id === undefined) {
+            return;
+        }
+        void tick().then(() => {
+            const row = body?.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`);
+            if (body === undefined || row === null || row === undefined) {
+                return;
+            }
+            const top =
+                body.scrollTop + row.getBoundingClientRect().top - body.getBoundingClientRect().top;
+            body.scrollTo({ top, behavior: 'smooth' });
+        });
+    }
+
+    function openSearch(): void {
+        focusSearch = true;
+        searchOpen = true;
+    }
+
+    function closeSearch(): void {
+        $searchQuery = '';
+        searchOpen = false;
+        focusSearch = false;
+    }
+</script>
 
 <style lang="less">
     .sheet {

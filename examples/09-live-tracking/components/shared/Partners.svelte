@@ -1,12 +1,3 @@
-<script lang="ts">
-    import { strings } from '../../strings';
-
-    import type { Partner } from '../../model';
-
-    /** The partners' logos, each linking to the partner if it has a link. */
-    export let partners: ReadonlyArray<Partner>;
-</script>
-
 {#if partners.length > 0}
     <section class="partners">
         <h3 class="partners__heading">{strings.partners}</h3>
@@ -33,6 +24,15 @@
         </ul>
     </section>
 {/if}
+
+<script lang="ts">
+    import { strings } from '../../strings';
+
+    import type { Partner } from '../../model';
+
+    /** The partners' logos, each linking to the partner if it has a link. */
+    export let partners: ReadonlyArray<Partner>;
+</script>
 
 <style lang="less">
     .partners {

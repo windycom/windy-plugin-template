@@ -1,43 +1,3 @@
-<script lang="ts">
-    import { onDestroy } from 'svelte';
-
-    import { formatRaceTime, formatTelemetry } from '../../format';
-    import { strings } from '../../strings';
-    import Avatar from '../shared/Avatar.svelte';
-    import Flag from '../shared/Flag.svelte';
-
-    import type { Units } from '../../format';
-    import type { LeaderboardEntry } from '../../model';
-    import type { TrackingState } from '../../state';
-
-    /** Number of telemetry values in the collapsed row. */
-    const ROW_TELEMETRY = 3;
-
-    export let entry: LeaderboardEntry;
-    export let tracking: TrackingState;
-    export let units: Units;
-    /** Bigger, for the mobile sheet. */
-    export let touch = false;
-
-    const { competitorsById, selectedId, hoveredId } = tracking;
-
-    // A row removed under the cursor gets no mouseleave, so it clears its hover itself
-    onDestroy(() => tracking.unhover(entry.id));
-
-    $: competitor = $competitorsById.get(entry.id);
-    $: selected = $selectedId === entry.id;
-    $: telemetry = entry.telemetry.map(t => formatTelemetry(t, units));
-    $: time = statusOrTime(entry);
-
-    /** The race time, or the status when there's no time to show. */
-    function statusOrTime({ status, time }: LeaderboardEntry): string {
-        if (status === 'not-started' || status === 'retired') {
-            return strings.status[status];
-        }
-        return time === undefined ? '' : formatRaceTime(time);
-    }
-</script>
-
 {#if competitor}
     <div
         class="row"
@@ -120,6 +80,44 @@
         {/if}
     </div>
 {/if}
+
+<script lang="ts">
+    import { onDestroy } from 'svelte';
+
+    import { formatRaceTime, formatTelemetry } from '../../format';
+    import { strings } from '../../strings';
+    import Avatar from '../shared/Avatar.svelte';
+    import Flag from '../shared/Flag.svelte';
+
+    import type { LeaderboardEntry } from '../../model';
+    import type { TrackingState } from '../../state';
+
+    /** Number of telemetry values in the collapsed row. */
+    const ROW_TELEMETRY = 3;
+
+    export let entry: LeaderboardEntry;
+    export let tracking: TrackingState;
+    /** Bigger, for the mobile sheet. */
+    export let touch = false;
+
+    const { competitorsById, selectedId, hoveredId } = tracking;
+
+    // A row removed under the cursor gets no mouseleave, so it clears its hover itself
+    onDestroy(() => tracking.unhover(entry.id));
+
+    $: competitor = $competitorsById.get(entry.id);
+    $: selected = $selectedId === entry.id;
+    $: telemetry = entry.telemetry.map($formatTelemetry);
+    $: time = statusOrTime(entry);
+
+    /** The race time, or the status when there's no time to show. */
+    function statusOrTime({ status, time }: LeaderboardEntry): string {
+        if (status === 'not-started' || status === 'retired') {
+            return strings.status[status];
+        }
+        return time === undefined ? '' : formatRaceTime(time);
+    }
+</script>
 
 <style lang="less">
     .row {

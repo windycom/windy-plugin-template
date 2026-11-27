@@ -1,3 +1,10 @@
+{#if remaining > 0}
+    <div class="countdown">
+        {strings.startsIn}
+        <span class="countdown__time">{formatRaceTime(remaining)}</span>
+    </div>
+{/if}
+
 <script lang="ts">
     import { onMount } from 'svelte';
 
@@ -16,13 +23,6 @@
 
     $: remaining = (target.getTime() - now) / 1000;
 </script>
-
-{#if remaining > 0}
-    <div class="countdown">
-        {strings.startsIn}
-        <span class="countdown__time">{formatRaceTime(remaining)}</span>
-    </div>
-{/if}
 
 <style lang="less">
     .countdown {

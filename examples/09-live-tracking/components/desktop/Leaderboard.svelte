@@ -1,45 +1,3 @@
-<script lang="ts">
-    import { formatDateTime } from '../../format';
-    import { leaderboardView } from '../../leaderboard';
-    import { strings } from '../../strings';
-    import CategorySelect from '../shared/CategorySelect.svelte';
-    import SearchField from '../shared/SearchField.svelte';
-    import LeaderboardRow from './LeaderboardRow.svelte';
-
-    import type { Units } from '../../format';
-    import type { TrackingState } from '../../state';
-
-    export let tracking: TrackingState;
-    export let units: Units;
-    /**
-     * In the mobile sheet: everyone shown, bigger rows and no search field, which is in the
-     * sheet's bar.
-     */
-    export let mobile = false;
-
-    const {
-        entries,
-        selectedId,
-        leaderboardExpanded,
-        searchMatches,
-        categoryMatches,
-        category,
-        leaderboard,
-        phase,
-    } = tracking;
-
-    $: view = leaderboardView($entries, {
-        selectedId: $selectedId,
-        expanded: mobile || $leaderboardExpanded,
-        matches: $searchMatches,
-        category: $categoryMatches,
-    });
-    $: updated = $leaderboard.data?.updated;
-    $: title = $phase === 'ended' ? strings.results : strings.leaderboard;
-    /** On mobile, the class filter is behind the search button, so the heading names the class. */
-    $: shownCategory = mobile && $categoryMatches !== undefined ? $category : undefined;
-</script>
-
 <section class="leaderboard">
     <h3 class="leaderboard__heading">
         <span>
@@ -71,18 +29,18 @@
     {/if}
 
     {#each view.rows as entry (entry.id)}
-        <LeaderboardRow {entry} {tracking} {units} touch={mobile} />
+        <LeaderboardRow {entry} {tracking} touch={mobile} />
     {/each}
 
     {#if view.selected}
         <div class="leaderboard__gap" aria-hidden="true">…</div>
-        <LeaderboardRow entry={view.selected} {tracking} {units} touch={mobile} />
+        <LeaderboardRow entry={view.selected} {tracking} touch={mobile} />
     {/if}
 
     {#if view.retired.length > 0}
         <h4 class="leaderboard__group">{strings.retired}</h4>
         {#each view.retired as entry (entry.id)}
-            <LeaderboardRow {entry} {tracking} {units} touch={mobile} />
+            <LeaderboardRow {entry} {tracking} touch={mobile} />
         {/each}
     {/if}
 
@@ -95,6 +53,46 @@
         </button>
     {/if}
 </section>
+
+<script lang="ts">
+    import { formatDateTime } from '../../format';
+    import { leaderboardView } from '../../leaderboard';
+    import { strings } from '../../strings';
+    import CategorySelect from '../shared/CategorySelect.svelte';
+    import SearchField from '../shared/SearchField.svelte';
+    import LeaderboardRow from './LeaderboardRow.svelte';
+
+    import type { TrackingState } from '../../state';
+
+    export let tracking: TrackingState;
+    /**
+     * In the mobile sheet: everyone shown, bigger rows and no search field, which is in the
+     * sheet's bar.
+     */
+    export let mobile = false;
+
+    const {
+        entries,
+        selectedId,
+        leaderboardExpanded,
+        searchMatches,
+        categoryMatches,
+        category,
+        leaderboard,
+        phase,
+    } = tracking;
+
+    $: view = leaderboardView($entries, {
+        selectedId: $selectedId,
+        expanded: mobile || $leaderboardExpanded,
+        matches: $searchMatches,
+        category: $categoryMatches,
+    });
+    $: updated = $leaderboard.data?.updated;
+    $: title = $phase === 'ended' ? strings.results : strings.leaderboard;
+    /** On mobile, the class filter is behind the search button, so the heading names the class. */
+    $: shownCategory = mobile && $categoryMatches !== undefined ? $category : undefined;
+</script>
 
 <style lang="less">
     .leaderboard {

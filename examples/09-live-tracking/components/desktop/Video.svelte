@@ -1,17 +1,3 @@
-<script lang="ts">
-    import { strings } from '../../strings';
-
-    import type { EventConfig } from '../../model';
-
-    /** The YouTube live stream. Forks streaming elsewhere replace this component. */
-    export let youtube: NonNullable<EventConfig['youtube']>;
-
-    $: src =
-        'videoId' in youtube
-            ? `https://www.youtube.com/embed/${encodeURIComponent(youtube.videoId)}?autoplay=1&mute=1`
-            : `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(youtube.channelId)}&autoplay=1&mute=1`;
-</script>
-
 <div class="video">
     <iframe
         {src}
@@ -21,6 +7,20 @@
         allowfullscreen
     ></iframe>
 </div>
+
+<script lang="ts">
+    import { strings } from '../../strings';
+
+    import type { EventConfig } from '../../model';
+
+    /** The YouTube live stream. To stream elsewhere, replace this component. */
+    export let youtube: NonNullable<EventConfig['youtube']>;
+
+    $: src =
+        'videoId' in youtube
+            ? `https://www.youtube.com/embed/${encodeURIComponent(youtube.videoId)}?autoplay=1&mute=1`
+            : `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(youtube.channelId)}&autoplay=1&mute=1`;
+</script>
 
 <style lang="less">
     .video {

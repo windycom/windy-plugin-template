@@ -1,12 +1,3 @@
-<script lang="ts">
-    import { formatDateTime } from '../../format';
-    import { strings } from '../../strings';
-
-    import type { NewsItem } from '../../model';
-
-    export let item: NewsItem;
-</script>
-
 <article class="news-card">
     {#if item.image}
         <img class="news-card__image" src={item.image} alt="" loading="lazy" />
@@ -24,6 +15,15 @@
         </a>
     {/if}
 </article>
+
+<script lang="ts">
+    import { formatDateTime } from '../../format';
+    import { strings } from '../../strings';
+
+    import type { NewsItem } from '../../model';
+
+    export let item: NewsItem;
+</script>
 
 <style lang="less">
     .news-card {

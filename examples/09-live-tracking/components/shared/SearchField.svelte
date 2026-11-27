@@ -1,31 +1,3 @@
-<script lang="ts">
-    import { onMount } from 'svelte';
-
-    import { strings } from '../../strings';
-
-    import type { TrackingState } from '../../state';
-
-    /** The search in the leaderboard. */
-    export let tracking: TrackingState;
-    /** Focuses the field when it appears. */
-    export let focus = false;
-
-    const { searchQuery } = tracking;
-
-    let input: HTMLInputElement | undefined;
-
-    onMount(() => {
-        if (focus) {
-            input?.focus();
-        }
-    });
-
-    function clear(): void {
-        $searchQuery = '';
-        input?.focus();
-    }
-</script>
-
 <div class="search">
     <input
         class="search__input"
@@ -56,6 +28,34 @@
         </button>
     {/if}
 </div>
+
+<script lang="ts">
+    import { onMount } from 'svelte';
+
+    import { strings } from '../../strings';
+
+    import type { TrackingState } from '../../state';
+
+    /** The search in the leaderboard. */
+    export let tracking: TrackingState;
+    /** Focuses the field when it appears. */
+    export let focus = false;
+
+    const { searchQuery } = tracking;
+
+    let input: HTMLInputElement | undefined;
+
+    onMount(() => {
+        if (focus) {
+            input?.focus();
+        }
+    });
+
+    function clear(): void {
+        $searchQuery = '';
+        input?.focus();
+    }
+</script>
 
 <style lang="less">
     .search {

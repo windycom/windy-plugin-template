@@ -76,7 +76,11 @@ export class TrackingState {
     readonly emphasised = derived(
         [this.entries, this.leaderboardExpanded, this.searchMatches, this.categoryMatches],
         ([$entries, $expanded, $matches, $category]) =>
-            emphasisedIds($entries, { expanded: $expanded, matches: $matches, category: $category }),
+            emphasisedIds($entries, {
+                expanded: $expanded,
+                matches: $matches,
+                category: $category,
+            }),
     );
 
     /** The error to show with Retry: competitors or leaderboard failed and there's nothing to show. */

@@ -1,23 +1,3 @@
-<script lang="ts">
-    import { config } from '../../config';
-    import { strings } from '../../strings';
-    import Countdown from '../shared/Countdown.svelte';
-    import Logo from '../shared/Logo.svelte';
-    import Partners from '../shared/Partners.svelte';
-    import Leaderboard from './Leaderboard.svelte';
-    import News from './News.svelte';
-    import Video from './Video.svelte';
-
-    import type { Units } from '../../format';
-    import type { TrackingState } from '../../state';
-
-    /** The desktop right pane: logo, video, leaderboard, news and partners. */
-    export let tracking: TrackingState;
-    export let units: Units;
-
-    const { phase, tracks, loadError, news } = tracking;
-</script>
-
 <!-- The title is right above, in Windy's title bar -->
 <div class="panel-logo">
     <Logo height={64} maxWidth={280} />
@@ -37,13 +17,32 @@
 {#if $loadError}
     <div class="panel-error">
         <p>{strings.loadError}</p>
-        <button class="panel-error__retry" on:click={() => tracking.retry()}>{strings.retry}</button>
+        <button class="panel-error__retry" on:click={() => tracking.retry()}>{strings.retry}</button
+        >
     </div>
 {:else}
-    <Leaderboard {tracking} {units} />
+    <Leaderboard {tracking} />
 {/if}
 <News items={$news.data ?? []} />
 <Partners partners={config.partners ?? []} />
+
+<script lang="ts">
+    import { config } from '../../config';
+    import { strings } from '../../strings';
+    import Countdown from '../shared/Countdown.svelte';
+    import Logo from '../shared/Logo.svelte';
+    import Partners from '../shared/Partners.svelte';
+    import Leaderboard from './Leaderboard.svelte';
+    import News from './News.svelte';
+    import Video from './Video.svelte';
+
+    import type { TrackingState } from '../../state';
+
+    /** The desktop right pane: logo, video, leaderboard, news and partners. */
+    export let tracking: TrackingState;
+
+    const { phase, tracks, loadError, news } = tracking;
+</script>
 
 <style lang="less">
     .panel-logo:not(:empty) {
