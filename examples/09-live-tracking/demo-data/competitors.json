@@ -8,7 +8,7 @@
         "code": "CRO 12",
         "country": "HR",
         "color": "#E4002B",
-        "photo": "https://127.0.0.1:9999/demo-data/photos/cro12.svg",
+        "photo": "https://www.windy.com/img/windy-plugins/live-tracking-example/photos/cro12.svg",
         "link": "https://example.com/teams/cro12",
         "extra": [
             {
@@ -26,7 +26,7 @@
         "code": "ITA 207",
         "country": "IT",
         "color": "#0066CC",
-        "photo": "https://127.0.0.1:9999/demo-data/photos/ita207.svg",
+        "photo": "https://www.windy.com/img/windy-plugins/live-tracking-example/photos/ita207.svg",
         "link": "https://example.com/teams/ita207",
         "extra": [
             {
@@ -44,7 +44,7 @@
         "code": "SLO 5",
         "country": "SI",
         "color": "#00A651",
-        "photo": "https://127.0.0.1:9999/demo-data/photos/slo5.svg",
+        "photo": "https://www.windy.com/img/windy-plugins/live-tracking-example/photos/slo5.svg",
         "link": "https://example.com/teams/slo5",
         "extra": [
             {
@@ -62,7 +62,7 @@
         "code": "AUT 33",
         "country": "AT",
         "color": "#F7A600",
-        "photo": "https://127.0.0.1:9999/demo-data/photos/aut33.svg",
+        "photo": "https://www.windy.com/img/windy-plugins/live-tracking-example/photos/aut33.svg",
         "link": "https://example.com/teams/aut33",
         "extra": [
             {
@@ -80,7 +80,7 @@
         "code": "GER 4180",
         "country": "DE",
         "color": "#7B2D8E",
-        "photo": "https://127.0.0.1:9999/demo-data/photos/ger4180.svg",
+        "photo": "https://www.windy.com/img/windy-plugins/live-tracking-example/photos/ger4180.svg",
         "link": "https://example.com/teams/ger4180",
         "extra": [
             {
@@ -114,7 +114,7 @@
         "code": "GBR 901",
         "country": "GB",
         "color": "#00B3B3",
-        "photo": "https://127.0.0.1:9999/demo-data/photos/gbr901.svg",
+        "photo": "https://www.windy.com/img/windy-plugins/live-tracking-example/photos/gbr901.svg",
         "link": "https://example.com/teams/gbr901",
         "extra": [
             {
@@ -132,7 +132,7 @@
         "code": "NED 88",
         "country": "NL",
         "color": "#FF6F00",
-        "photo": "https://127.0.0.1:9999/demo-data/photos/ned88.svg",
+        "photo": "https://www.windy.com/img/windy-plugins/live-tracking-example/photos/ned88.svg",
         "link": "https://example.com/teams/ned88",
         "extra": [
             {
@@ -150,7 +150,7 @@
         "code": "ESP 610",
         "country": "ES",
         "color": "#C2185B",
-        "photo": "https://127.0.0.1:9999/demo-data/photos/esp610.svg",
+        "photo": "https://www.windy.com/img/windy-plugins/live-tracking-example/photos/esp610.svg",
         "link": "https://example.com/teams/esp610",
         "extra": [
             {
@@ -185,7 +185,7 @@
         "code": "CZE 7",
         "country": "CZ",
         "color": "#8BC34A",
-        "photo": "https://127.0.0.1:9999/demo-data/photos/cze7.svg",
+        "photo": "https://www.windy.com/img/windy-plugins/live-tracking-example/photos/cze7.svg",
         "link": "https://example.com/teams/cze7",
         "extra": [
             {
@@ -203,7 +203,7 @@
         "code": "SUI 21",
         "country": "CH",
         "color": "#795548",
-        "photo": "https://127.0.0.1:9999/demo-data/photos/sui21.svg",
+        "photo": "https://www.windy.com/img/windy-plugins/live-tracking-example/photos/sui21.svg",
         "link": "https://example.com/teams/sui21",
         "extra": [
             {

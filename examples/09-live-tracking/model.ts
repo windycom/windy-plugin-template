@@ -90,14 +90,19 @@ export interface Partner {
     readonly link?: string;
 }
 
-/** The event config a fork fills in, see `event-config/config.ts`. */
+/** The event config, see `config.ts`. */
 export interface EventConfig {
     readonly sources: {
         readonly competitors: string;
         readonly leaderboard: string;
         /** URL template with `{id}` for the competitor's ID. */
         readonly tracks: string;
+        /** RSS 2.0 or Atom feed. */
         readonly news?: string;
+        /** GPX route (or track) of the planned course, drawn as a dashed line. */
+        readonly course?: string;
+        /** KML with marks, start and finish lines and zones. */
+        readonly mapFeatures?: string;
     };
     /** Logo URL of the event, shown with the title on a dark background. */
     readonly logo?: string;
@@ -105,25 +110,14 @@ export interface EventConfig {
     readonly partners?: ReadonlyArray<Partner>;
     /** YouTube video or channel showing the live stream. */
     readonly youtube?: { readonly videoId: string } | { readonly channelId: string };
-    /** ISO 8601, e.g. `2027-06-18T10:00:00Z`. */
-    readonly start?: string;
-    /** ISO 8601. */
-    readonly end?: string;
+    /** Before the start, the panel shows a countdown. */
+    readonly start?: Date;
+    /** After the end, the data is loaded once and no longer refreshed. */
+    readonly end?: Date;
     /** Initial map view; without it the map fits the map features, or the tracks. */
     readonly view?: { readonly lat: number; readonly lon: number; readonly zoom: number };
     /** Refresh intervals in seconds. */
-    readonly refresh?: { readonly live?: number; readonly news?: number };
-    /** The selected competitor's speed vector shows where they'll be in this many minutes; 0 hides it. */
-    readonly speedVectorMinutes?: number;
-}
-
-/** The event config with defaults applied and times parsed, see `config.ts`. */
-export interface ResolvedEventConfig extends Omit<
-    EventConfig,
-    'start' | 'end' | 'refresh' | 'speedVectorMinutes'
-> {
-    readonly start?: Date;
-    readonly end?: Date;
     readonly refresh: { readonly live: number; readonly news: number };
+    /** The selected competitor's speed vector shows where they'll be in this many minutes; 0 hides it. */
     readonly speedVectorMinutes: number;
 }

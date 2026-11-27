@@ -5,10 +5,11 @@
 import { config } from '../config';
 import { parseCompetitorsJson } from './competitors';
 import { parseFeed } from './feed';
-import { parseGpx } from './gpx';
+import { parseCourseGpx, parseGpx } from './gpx';
 import { parseLeaderboardJson } from './leaderboard';
+import { parseXml } from './validate';
 
-import type { Competitor, Leaderboard, NewsItem, Track } from '../model';
+import type { Competitor, LatLon, Leaderboard, NewsItem, Track } from '../model';
 
 /**
  * The result of {@link loadLive}.
@@ -73,6 +74,30 @@ export async function loadNews(signal: AbortSignal): Promise<NewsItem[]> {
     }
     const response = await fetchOk(config.sources.news, signal);
     return parseFeed(await response.text());
+}
+
+/**
+ * Loads the course once on open: its route points, or none when the event has no course. Throws
+ * when the course can't be loaded, which only hides it.
+ */
+export async function loadCourse(signal: AbortSignal): Promise<LatLon[]> {
+    if (config.sources.course === undefined) {
+        return [];
+    }
+    const response = await fetchOk(config.sources.course, signal);
+    return parseCourseGpx(await response.text());
+}
+
+/**
+ * Loads the map features KML once on open, or undefined when the event has none. Throws when they
+ * can't be loaded, which only hides them.
+ */
+export async function loadMapFeatures(signal: AbortSignal): Promise<Document | undefined> {
+    if (config.sources.mapFeatures === undefined) {
+        return undefined;
+    }
+    const response = await fetchOk(config.sources.mapFeatures, signal);
+    return parseXml(await response.text());
 }
 
 /** Fetches with revalidation and throws on HTTP errors. */

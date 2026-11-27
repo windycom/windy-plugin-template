@@ -11,7 +11,7 @@
             <guid>https://example.com/news/bora-bianca-closing-in</guid>
             <pubDate>Sun, 21 Jun 2026 08:15:00 GMT</pubDate>
             <description><![CDATA[<p>Marco Ferri and the crew of <strong>Bora Bianca</strong> passed Šolta West at dawn and have less than five miles to go. A light north-easterly is filling in off Split.</p>]]></description>
-            <media:content url="https://127.0.0.1:9999/demo-data/photos/ita207.svg" medium="image" type="image/svg+xml" />
+            <media:content url="https://www.windy.com/img/windy-plugins/live-tracking-example/photos/ita207.svg" medium="image" type="image/svg+xml" />
         </item>
         <item>
             <title>Jadranka takes line honours</title>
@@ -19,7 +19,7 @@
             <guid>https://example.com/news/jadranka-line-honours</guid>
             <pubDate>Sun, 21 Jun 2026 08:10:00 GMT</pubDate>
             <description><![CDATA[<p>Ivana Marić's <em>Jadranka</em> crossed the finish line off Split at 08:10 UTC after 18 hours and 10 minutes of racing, the first boat home in the Adriatic Islands Race.</p><p>"The night round Vis was the key," said Marić on the dock. "We found pressure south of Biševo when everybody else parked up."</p>]]></description>
-            <enclosure url="https://127.0.0.1:9999/demo-data/photos/cro12.svg" length="420" type="image/svg+xml" />
+            <enclosure url="https://www.windy.com/img/windy-plugins/live-tracking-example/photos/cro12.svg" length="420" type="image/svg+xml" />
         </item>
         <item>
             <link>https://example.com/news/wind-update-0700</link>
