@@ -5,6 +5,7 @@
             aria-label={strings.category}
             title={strings.category}
             {value}
+            use:noShortcuts
             on:change={e => ($category = e.currentTarget.value || undefined)}
         >
             <option value="">{strings.allCategories}</option>
@@ -33,6 +34,7 @@
 
 <script lang="ts">
     import { strings } from '../../strings';
+    import { noShortcuts } from './noShortcuts';
 
     import type { TrackingState } from '../../state/state';
 

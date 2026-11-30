@@ -9,6 +9,7 @@
         aria-label={strings.search}
         bind:this={input}
         bind:value={$searchQuery}
+        use:noShortcuts
         on:keydown={e => {
             if (e.key === 'Escape' && $searchQuery !== '') {
                 e.preventDefault();
@@ -33,6 +34,7 @@
     import { onMount } from 'svelte';
 
     import { strings } from '../../strings';
+    import { noShortcuts } from './noShortcuts';
 
     import type { TrackingState } from '../../state/state';
 
