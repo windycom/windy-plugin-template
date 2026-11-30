@@ -44,8 +44,12 @@
             margin: 0;
         }
 
+        // Windy's close icon, as on embedded plugins. Its font is Windy's icon font, so it must not
+        // be reset like the title's.
         & > .closing-x {
             display: block;
+            border: 0;
+            padding: 0;
             background: none;
             font-size: 20px;
             top: -5px;
@@ -53,20 +57,19 @@
         }
     }
 
-    :where(button) {
+    .box__title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        // A button is only as wide as its content, which would wrap the title
+        width: 100%;
         border: 0;
         padding: 0;
         background: none;
         color: inherit;
         font: inherit;
-        cursor: pointer;
-    }
-
-    .box__title {
-        display: flex;
-        align-items: center;
-        gap: 8px;
         font-weight: bold;
         text-align: left;
+        cursor: pointer;
     }
 </style>
