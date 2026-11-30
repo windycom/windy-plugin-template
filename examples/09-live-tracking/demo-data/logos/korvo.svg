@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 48">
+    <rect x="4" y="8" width="32" height="32" rx="6" fill="#00695c"/>
+    <path d="M12 30 Q20 20 28 30" fill="none" stroke="#fff" stroke-width="3"/>
+    <text x="44" y="31" fill="#00695c" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold">KORVO</text>
+    <text x="113" y="31" fill="#424242" font-family="Arial, Helvetica, sans-serif" font-size="12">MARINE</text>
+</svg>
